@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fffdf8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="メモルの単語ノート">
 <title>メモルの単語ノート</title>
 <style>
 :root{--paper:#fffdf8;--bg:#eee9df;--ink:#39363a;--muted:#817982;--lav:#b7a2d6;--lav-dark:#7e6a9c;--pink:#e2a9b0;--mint:#76a68a;--line:#d5e5ee;--shadow:0 10px 28px #54472a12}
@@ -39,6 +43,43 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 .trophy-detail{margin-top:4px}.trophy-detail-head{text-align:center;padding:14px 10px 8px}.trophy-detail-title h2{font-size:20px;margin:0}.trophy-detail-title p{font-size:12px;color:var(--muted);margin:5px 0}.trophy-how-card,.trophy-progress-card{display:grid;gap:6px;padding:12px;margin:8px 0;background:#fffefa;border:1px solid #e2ddd2;border-radius:9px;font-size:12px}.trophy-how-card span{color:var(--muted);line-height:1.45}.trophy-progress-card .bar{margin:3px 0 0}.tier-list{display:grid;gap:7px;margin-top:10px}.tier-row{display:flex;align-items:center;gap:9px;padding:8px;background:#fffefa;border:1px solid #e2ddd2;border-radius:9px}.tier-row .medal-badge{width:42px;height:42px;border-width:2px}.tier-row .medal-badge svg{width:20px;height:20px}.tier-row.locked{opacity:.58;background:#f5f4f2}.tier-copy{display:grid;gap:3px;min-width:0}.tier-copy b{font-size:11px}.tier-copy span{font-size:10px;color:var(--muted);line-height:1.35}.tier-state{margin-left:auto;font-size:9px;color:var(--muted);white-space:nowrap}.tier-row.unlocked .tier-state{color:#527e66;font-weight:800}
 @media(max-width:470px){.trophy-list{gap:6px}.trophy-card{padding:8px 3px}.medal-badge{width:52px;height:52px}.trophy-card .trophy-name{font-size:9px}}
 .weekly-mission{border-left:3px solid #b7cbd8}.weekly-mission .mission-head span{color:#718c9c}
+
+/* App-like mobile layout and study feedback */
+html{scroll-behavior:smooth}
+body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+.bottom-nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(850px,100vw);margin:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));min-height:64px;box-shadow:0 -5px 18px #54472a10}
+.bottom-nav button{min-height:48px;gap:3px;font-size:11px;touch-action:manipulation}
+.bottom-nav button svg{width:23px;height:23px}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #aa92cc;outline-offset:2px}
+.actions{grid-template-columns:1fr;gap:7px;margin:12px 0}
+.actions .primary{min-height:52px;font-size:15px}
+.actions .secondary{min-height:46px}
+.section-title{margin-top:20px}
+.mission{padding:13px;margin-top:10px}
+.quiz-status{display:flex;align-items:center;gap:10px}
+#quizStreak{padding:4px 8px;border-radius:99px;background:#f2edf7;color:var(--lav-dark);font-size:10px;font-weight:800}
+.question-card.entering{animation:questionIn .28s cubic-bezier(.2,.7,.2,1)}
+@keyframes questionIn{from{opacity:.45;transform:translateY(8px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+.feedback.show{animation:feedbackIn .2s ease-out}
+@keyframes feedbackIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.feedback{position:relative;padding-right:62px;min-height:52px}
+.feedback-mascot{position:absolute;right:5px;bottom:2px;width:52px;height:52px;object-fit:contain;animation:mascotPop .24s ease-out}
+@keyframes mascotPop{from{opacity:0;transform:scale(.7) rotate(-8deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+.choice{min-height:48px;transition:background .16s,border-color .16s,transform .12s}
+.choice:active{transform:scale(.985)}
+@media(max-width:470px){
+ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+ .bottom-nav{min-height:68px}
+ .bottom-nav button{min-height:50px}
+ .quiz-status{gap:6px}
+ #quizStreak{font-size:9px;padding:4px 6px}
+ .question-card{min-height:160px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .question-card.entering,.feedback.show,.feedback-mascot{animation:none}
+}
 </style>
 </head>
 <body>
@@ -53,7 +94,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 <button class="course active" data-course="daily"><span class="count" id="dailyCount"></span><b>日常英語</b></button>
 <button class="course" data-course="software"><span class="count" id="softwareCount"></span><b>WEB英語</b></button>
 </div>
-<div class="section-title">品詞を選ぶ <span class="hint">出題する品詞</span></div>
+<div class="section-title">品詞</div>
 <div class="filters" id="posFilters"></div>
 <div class="actions"><button class="primary" id="startBtn">クイズ開始</button><button class="secondary" id="reviewBtn">復習する <span id="reviewCount"></span></button></div>
 <section class="mission"><div class="mission-head"><b>今日のミッション</b><span id="missionReward">+25 XP</span></div><div class="mission-line" id="missionText"></div><div class="mini-bar"><i id="missionBar"></i></div></section>
@@ -82,11 +123,11 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 </main>
 <main id="quiz" class="view" hidden>
 <button class="back" id="backBtn">← ホームへ戻る</button>
-<div class="quiz-top"><span id="quizMode"></span><span id="questionNo"></span></div>
+<div class="quiz-top"><span id="quizMode"></span><span class="quiz-status"><span id="quizStreak">連続正解 0</span><span id="questionNo"></span></span></div>
 <div class="bar"><i id="quizBar"></i></div>
 <section class="question-card"><div class="pos-label" id="qPos"></div><div class="word" id="qWord"></div></section>
 <div class="choices" id="choices"></div>
-<div class="feedback" id="feedback"></div>
+<div class="feedback" id="feedback"><div id="feedbackCopy"></div><img id="feedbackMascot" class="feedback-mascot" alt="メモルのリアクション" hidden></div>
 <div class="quiz-actions"><button id="nextBtn" class="primary" style="display:none">次へ →</button></div>
 </main>
 <nav class="bottom-nav" aria-label="ページ"><button class="active" data-view="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg><span>学習</span></button><button data-view="vocabPage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5c3-1 6 0 9 2 3-2 6-3 9-2v15c-3-1-6 0-9 2-3-2-6-3-9-2zM12 7v15"/></svg><span>単語帳</span></button><button data-view="trophyPage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H4v3a4 4 0 0 0 4 4m9-7h3v3a4 4 0 0 1-4 4m-4 4v3m-5 2h10m-8-2h6"/></svg><span>トロフィー</span></button></nav>
@@ -767,7 +808,7 @@ function dailyLogin(){
  const bonus="+20 XP<br>連続 "+state.streak+" 日"+(newT.length?"<br>"+newT.map(t=>t.name).join("<br>"):"");
  showModal("welcome","ログインボーナス",bonus);
 }
-let course="daily",selectedPos="all",session=[],current=0,answered=false,score=0,isReview=false,sessionMistakes=[];
+let course="daily",selectedPos="all",session=[],current=0,answered=false,score=0,isReview=false,sessionMistakes=[],sessionStreak=0;
 const posLabels={noun:"名詞",verb:"動詞",adjective:"形容詞",adverb:"副詞",preposition:"前置詞",conjunction:"接続詞"};
 function renderHome(){
  document.getElementById("streak").innerHTML="連続 <span>"+state.streak+"</span> 日";
@@ -856,18 +897,19 @@ function renderPos(){const f=document.getElementById("posFilters");f.innerHTML=[
 document.querySelectorAll(".course").forEach(b=>b.onclick=()=>{course=b.dataset.course;document.querySelectorAll(".course").forEach(c=>c.classList.toggle("active",c===b));});
 renderPos();renderHome();document.getElementById("dateLabel").textContent=new Date().toLocaleDateString("ja-JP",{month:"long",day:"numeric"});
 function start(review=false){
- isReview=review;sessionMistakes=[];const bank=data[course].filter(w=>selectedPos==="all"||w.pos===selectedPos);
+ isReview=review;sessionMistakes=[],sessionStreak=0;const bank=data[course].filter(w=>selectedPos==="all"||w.pos===selectedPos);
  const dueIds=new Set(Object.entries(state.mastery).filter(([,m])=>m.due&&m.due<=Date.now()).map(([id])=>id));
  let pool=review?bank.filter(w=>dueIds.has(w.id)):bank;
  if(!pool.length&&review){showModal("","復習する単語はありません","現在、復習予定の単語はありません。");return}
  if(!pool.length){showModal("","問題がありません","この品詞には出題できる単語がありません。");return}
  pool=pool.sort(()=>Math.random()-.5);
- session=pool.slice(0,Math.min(10,pool.length));current=0;score=0;answered=false;
+ session=pool.slice(0,Math.min(10,pool.length));current=0;score=0;answered=false;sessionStreak=0;document.getElementById('quizStreak').textContent='連続正解 0';
  showView("quiz");
  document.getElementById("quizMode").textContent=(course==="daily"?"日常英語":"WEB英語")+" ・ "+(review?"復習":"新しい単語");
  showQuestion();
 }
 function showQuestion(){
+ const questionCard=document.querySelector(".question-card");questionCard.classList.remove("entering");void questionCard.offsetWidth;questionCard.classList.add("entering");
  answered=false;const w=session[current];document.getElementById("questionNo").textContent=(current+1)+" / "+session.length;
  document.getElementById("quizBar").style.width=(current/session.length*100)+"%";document.getElementById("qPos").textContent=posLabels[w.pos]||"単語";
  document.getElementById("qWord").textContent=w.en;document.getElementById("feedback").className="feedback";document.getElementById("nextBtn").style.display="none";
@@ -877,24 +919,24 @@ function showQuestion(){
 }
 function answer(btn,ok){
  if(answered)return;answered=true;const w=session[current];const buttons=[...document.querySelectorAll(".choice")];buttons.forEach(b=>{b.disabled=true;if(b.textContent===w.ja)b.classList.add("correct")});if(!ok)btn.classList.add("wrong");
- const fb=document.getElementById("feedback");fb.className="feedback show "+(ok?"good":"bad");
- if(ok){score++;state.xp+=10;state.correct++;fb.innerHTML="<b>正解 +10 XP</b><br><strong>"+esc(w.en)+"</strong> は「"+esc(w.ja)+"」。"}else{if(!sessionMistakes.includes(w.id))sessionMistakes.push(w.id);state.xp+=3;fb.innerHTML="<b>おしい！ +3 XP</b><br>正解は「"+esc(w.ja)+"」。また復習で会おう。"}
+ const fb=document.getElementById("feedback"),fbCopy=document.getElementById("feedbackCopy"),mascot=document.getElementById("feedbackMascot");fb.className="feedback show "+(ok?"good":"bad");sessionStreak=ok?sessionStreak+1:0;document.getElementById("quizStreak").textContent="連続正解 "+sessionStreak;if(!ok||sessionStreak>=3){mascot.hidden=false;mascot.src=ok?"assets/memoru-cheer.png?v=1":"assets/memoru-encourage.png?v=1"}else{mascot.hidden=true}
+ if(ok){score++;state.xp+=10;state.correct++;fbCopy.innerHTML="<b>正解 +10 XP</b><br><strong>"+esc(w.en)+"</strong> は「"+esc(w.ja)+"」。"}else{if(!sessionMistakes.includes(w.id))sessionMistakes.push(w.id);state.xp+=3;fbCopy.innerHTML="<b>おしい！ +3 XP</b><br>正解は「"+esc(w.ja)+"」。また復習で会おう。"}
  state.answers++;if(isReview)state.reviewAnswers++;state.coursesSeen[course]=true;
  const d=today();ensureWeeklyMission();if(!state.daysStudied.includes(d))state.daysStudied.push(d);
  const m=state.mission;if(m.date!==d)state.mission={date:d,answered:0,correct:0,done:false};
  state.mission.answered++;if(ok)state.mission.correct++;
  state.weeklyMission.correct+=ok?1:0;
- if(!state.weeklyMission.done&&state.weeklyMission.correct>=50){state.weeklyMission.done=true;state.xp+=100;fb.innerHTML+="<br><b>ウィークリーミッション達成 +100 XP</b>"}
+ if(!state.weeklyMission.done&&state.weeklyMission.correct>=50){state.weeklyMission.done=true;state.xp+=100;fbCopy.innerHTML+="<br><b>ウィークリーミッション達成 +100 XP</b>"}
  let record=state.mastery[w.id]||{dates:[],due:0,updated:0};if(ok&&!record.dates.includes(d))record.dates.push(d);
  record.updated=Date.now();record.due=Date.now()+(record.dates.length>=3?7:record.dates.length===2?2:1)*86400000;state.mastery[w.id]=record;
- if(!state.mission.done&&state.mission.answered>=10&&state.mission.correct>=5){state.mission.done=true;state.xp+=25;fb.innerHTML+="<br><b>ミッション達成 +25 XP</b>"}
- if(score===5&&current===4){state.xp+=20;fb.innerHTML+="<br><b>5連続正解 +20 XP</b>"}
+ if(!state.mission.done&&state.mission.answered>=10&&state.mission.correct>=5){state.mission.done=true;state.xp+=25;fbCopy.innerHTML+="<br><b>ミッション達成 +25 XP</b>"}
+ if(ok&&sessionStreak>0&&sessionStreak%5===0){state.xp+=20;fbCopy.innerHTML+="<br><b>"+sessionStreak+"連続正解 +20 XP</b>"}
  const newT=checkTrophies();save();if(newT.length)setTimeout(()=>showModal("trophy","トロフィー獲得",newT.map(t=>t.name).join("<br>")),250);
  document.getElementById("nextBtn").style.display="block";document.getElementById("nextBtn").textContent=current===session.length-1?"結果を見る →":"次へ →";
 }
 function startMistakeReview(ids){
  const words=ids.map(findWord).filter(Boolean);if(!words.length){closeModal();return}
- closeModal();session=words;sessionMistakes=[];current=0;score=0;answered=false;isReview=true;
+ closeModal();session=words;sessionMistakes=[],sessionStreak=0;current=0;score=0;answered=false;sessionStreak=0;document.getElementById('quizStreak').textContent='連続正解 0';isReview=true;
  showView("quiz");document.getElementById("quizMode").textContent=(course==="daily"?"日常英語":"WEB英語")+" ・ 間違えた単語";showQuestion();
 }
 function finish(){
