@@ -921,7 +921,7 @@ function renderVocabulary(){
  const selectedCourse=document.getElementById("bookCourse").value,selectedBookPos=document.getElementById("bookPos").value,selectedFilter=document.getElementById("bookFilter").value;
  const favoriteIds=new Set(state.favorites||[]);
  const ids=[...new Set([...Object.keys(state.mastery),...favoriteIds])];
- const entries=ids.map(id=>({word:findWord(id),record:state.mastery[id]||{dates:[]}}).filter(x=>x.word)
+ const entries=ids.map(id=>({word:findWord(id),record:state.mastery[id]||{dates:[]}})).filter(x=>x.word)
  .filter(x=>(selectedCourse==="all"||x.word.course===selectedCourse)&&(selectedBookPos==="all"||x.word.pos===selectedBookPos)&&(selectedFilter!=="favorites"||favoriteIds.has(x.word.id))&&(!search||(x.word.en+" "+x.word.ja).toLowerCase().includes(search)))
  .filter(x=>x.record.dates.length>0||favoriteIds.has(x.word.id))
  .sort((a,b)=>a.word.en.localeCompare(b.word.en));
