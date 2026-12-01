@@ -117,11 +117,21 @@ button:focus-visible{outline:3px solid #aa92cc;outline-offset:2px}
 .calendar-day.today{outline:2px solid #b7a2d6;outline-offset:-1px}
 .calendar-day.future{color:#c8c4c2}
 @media(max-width:470px){.book-filters{grid-template-columns:1fr 1fr}.book-filters input{grid-column:1/-1}.direction-button{font-size:11px}.question-tool{min-height:40px}.calendar-day,.calendar-weekday{min-height:34px}}
+
+/* Full-page notebook cover with a tappable login sign */
+.wrap.cover-mode{max-width:none;width:100%;margin:0;padding:0;min-height:100svh;border:0;border-radius:0;box-shadow:none;background:#fff;overflow:hidden}
+.wrap.cover-mode:before{display:none}
+#cover.cover-screen{position:fixed;inset:0;z-index:10;width:100vw;height:100svh;min-height:100svh;margin:0;padding:0;gap:0;display:flex;align-items:center;justify-content:center;background:#fff;overflow:hidden}
+.cover-art-frame{position:relative;flex:none;width:min(100vw,56.28svh);aspect-ratio:941/1672}
+.cover-art{display:block;width:100%;height:100%;object-fit:contain}
+.cover-login-hit{position:absolute;z-index:2;left:11.5%;top:58%;width:81%;height:16%;padding:0;border:0;border-radius:9%;background:transparent;opacity:0}
+.cover-login-hit:focus-visible{opacity:1;outline:3px solid #7e6a9c;outline-offset:-3px}
+@media(max-height:600px) and (orientation:landscape){.cover-art-frame{height:100svh;width:auto;max-width:100vw}}
 </style>
 </head>
 <body>
 <div class="wrap cover-mode">
-<main id="cover" class="view show cover-screen"><h1 class="cover-title">ラミィの単語帳</h1><img class="cover-mascot" src="assets/memoru.png?v=3" alt="ラミィ"><button class="primary cover-login" id="loginBtn">ログイン</button></main>
+<main id="cover" class="view show cover-screen"><div class="cover-art-frame"><img class="cover-art" src="assets/cover-login-screen.png?v=1" alt="ラミィの単語帳の表紙。ラミィがログインの看板を持っている"><button class="cover-login-hit" id="loginBtn" aria-label="ログイン" title="ログイン"></button></div></main>
 <header><div class="brand"><img class="mascot" src="assets/memoru.png?v=3" alt="ラミィ"><div><h1>ラミィの単語帳</h1></div></div><div id="streak" class="streak">連続 <span>0</span> 日</div></header>
 <main id="home" class="view" hidden>
 <section class="hero"><div class="row"><div class="level" id="level">Lv. 1 はじめの冒険</div><div class="xp" id="xptext">0 XP</div></div><div class="bar"><i id="xpbar"></i></div><div class="herofoot"><span>次のレベルまで</span><span id="nextxp">100 XP</span></div></section>
