@@ -1004,7 +1004,7 @@ function showQuestion(){
  document.getElementById("qWord").textContent=forward?w.en:w.ja;
  document.getElementById("feedback").className="feedback";document.getElementById("feedbackMascot").hidden=true;
  document.getElementById("nextBtn").style.display="none";document.getElementById("unknownBtn").hidden=false;
- document.getElementById("speakBtn").hidden=!forward;updateFavoriteButton();
+ const speakButton=document.getElementById("speakBtn");speakButton.hidden=!forward;speakButton.style.display=forward?"inline-flex":"none";updateFavoriteButton();
  const others=data[course].filter(x=>x.pos===w.pos&&x.id!==w.id&&(forward?x.ja!==w.ja:x.en!==w.en)).sort(()=>Math.random()-.5).slice(0,3);
  const opts=[w,...others].sort(()=>Math.random()-.5),c=document.getElementById("choices");c.innerHTML="";
  opts.forEach(o=>{const b=document.createElement("button");b.className="choice";b.textContent=forward?o.ja:o.en;b.onclick=()=>answer(b,o.id===w.id);c.appendChild(b)});
@@ -1019,7 +1019,7 @@ function answer(btn,ok,unknown=false){
  fb.className="feedback show "+(unknown?"unsure":ok?"good":"bad");
  sessionStreak=ok?sessionStreak+1:0;document.getElementById("quizStreak").textContent="連続正解 "+sessionStreak;
  if(unknown||!ok||sessionStreak>=3){mascot.hidden=false;mascot.src=ok?"assets/memoru-cheer.png?v=1":"assets/memoru-encourage.png?v=1"}else{mascot.hidden=true}
- document.getElementById("unknownBtn").hidden=true;document.getElementById("speakBtn").hidden=false;
+ document.getElementById("unknownBtn").hidden=true;const speakButton=document.getElementById("speakBtn");speakButton.hidden=false;speakButton.style.display="inline-flex";
  if(ok){score++;state.xp+=10;state.correct++;fbCopy.innerHTML="<b>正解 +10 XP</b><br><strong>"+esc(w.en)+"</strong> は「"+esc(w.ja)+"」。"}
  else if(unknown){fbCopy.innerHTML="<b>今回はパス</b><br>正解は「"+esc(w.ja)+"」。復習に追加しました。"}
  else{if(!sessionMistakes.includes(w.id))sessionMistakes.push(w.id);state.xp+=3;fbCopy.innerHTML="<b>おしい！ +3 XP</b><br>正解は「"+esc(w.ja)+"」。また復習で会おう。"}
