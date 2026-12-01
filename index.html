@@ -860,7 +860,7 @@ function dailyLogin(){
  showModal("welcome","ログインボーナス",bonus);
 }
 let course="daily",selectedPos="all",session=[],current=0,answered=false,score=0,isReview=false,sessionMistakes=[],sessionStreak=0;
-const posLabels={noun:"名詞",verb:"動詞",adjective:"形容詞",adverb:"副詞",preposition:"前置詞",conjunction:"接続詞"};
+const posLabels={noun:"名詞",verb:"動詞",adjective:"形容詞",adverb:"副詞",preposition:"前置詞",conjunction:"接続詞",pronoun:"代名詞",determiner:"限定詞",article:"冠詞",auxiliary:"助動詞",interjection:"間投詞"};
 function renderHome(){
  document.getElementById("streak").innerHTML="連続 <span>"+state.streak+"</span> 日";
  const lv=level();document.getElementById("level").textContent="Lv. "+lv+" "+levelName(lv);document.getElementById("xptext").textContent=state.xp+" XP";
