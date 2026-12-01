@@ -7,6 +7,8 @@ A mobile-friendly English vocabulary learning game for personal use.
 - Daily English and software English courses
 - Multiple-choice quizzes with noun, verb, adjective, adverb, preposition, conjunction, or mixed practice
 - Daily login XP, streaks, levels, trophies, missions, and combo rewards
+- A separate trophy collection page showing unlock conditions, including a hidden secret trophy
+- A vocabulary book listing words answered correctly, with course, part-of-speech, and text filters
 - Review scheduling; a word is counted as mastered after correct answers on three different days
 - Progress saved in the current browser with localStorage
 
