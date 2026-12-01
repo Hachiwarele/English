@@ -38,6 +38,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 .medal-badge{--medal:#c2c3c5;--medal-light:#ececed;display:grid;place-items:center;width:58px;height:58px;flex:none;border:3px solid var(--medal);border-radius:50%;background:radial-gradient(circle,#fffefa 0 56%,var(--medal-light) 58% 68%,#fffefa 71%);box-shadow:inset 0 0 0 1px #fff,0 1px 2px #4c414015}.medal-badge svg{width:27px;height:27px;stroke:var(--medal);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.medal-badge.large{width:142px;height:142px;border-width:6px;margin:10px auto 14px;box-shadow:inset 0 0 0 2px #fff,0 3px 10px #4c414018}.medal-badge.large svg{width:68px;height:68px;stroke-width:1.45}.tone-locked{--medal:#d5d5d4;--medal-light:#f0f0ef;filter:grayscale(1);opacity:.55}.tone-copper{--medal:#b87850;--medal-light:#f3dfd0}.tone-silver{--medal:#9ba8b1;--medal-light:#e6ebee}.tone-gold{--medal:#c9a13f;--medal-light:#f6edcf}.tone-platinum{--medal:#907bad;--medal-light:#e9e2f0}.tone-special{--medal:#7e6a9c;--medal-light:#e9e2f0}
 .trophy-detail{margin-top:4px}.trophy-detail-head{text-align:center;padding:14px 10px 8px}.trophy-detail-title h2{font-size:20px;margin:0}.trophy-detail-title p{font-size:12px;color:var(--muted);margin:5px 0}.trophy-how-card,.trophy-progress-card{display:grid;gap:6px;padding:12px;margin:8px 0;background:#fffefa;border:1px solid #e2ddd2;border-radius:9px;font-size:12px}.trophy-how-card span{color:var(--muted);line-height:1.45}.trophy-progress-card .bar{margin:3px 0 0}.tier-list{display:grid;gap:7px;margin-top:10px}.tier-row{display:flex;align-items:center;gap:9px;padding:8px;background:#fffefa;border:1px solid #e2ddd2;border-radius:9px}.tier-row .medal-badge{width:42px;height:42px;border-width:2px}.tier-row .medal-badge svg{width:20px;height:20px}.tier-row.locked{opacity:.58;background:#f5f4f2}.tier-copy{display:grid;gap:3px;min-width:0}.tier-copy b{font-size:11px}.tier-copy span{font-size:10px;color:var(--muted);line-height:1.35}.tier-state{margin-left:auto;font-size:9px;color:var(--muted);white-space:nowrap}.tier-row.unlocked .tier-state{color:#527e66;font-weight:800}
 @media(max-width:470px){.trophy-list{gap:6px}.trophy-card{padding:8px 3px}.medal-badge{width:52px;height:52px}.trophy-card .trophy-name{font-size:9px}}
+.weekly-mission{border-left:3px solid #b7cbd8}.weekly-mission .mission-head span{color:#718c9c}
 </style>
 </head>
 <body>
@@ -50,12 +51,13 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 <div class="section-title">学習コース <span class="hint" id="dateLabel"></span></div>
 <div class="courses">
 <button class="course active" data-course="daily"><span class="count" id="dailyCount"></span><b>日常英語</b></button>
-<button class="course" data-course="software"><span class="count" id="softwareCount"></span><b>ソフト英語</b></button>
+<button class="course" data-course="software"><span class="count" id="softwareCount"></span><b>WEB英語</b></button>
 </div>
 <div class="section-title">品詞を選ぶ <span class="hint">出題する品詞</span></div>
 <div class="filters" id="posFilters"></div>
 <div class="actions"><button class="primary" id="startBtn">クイズ開始</button><button class="secondary" id="reviewBtn">復習する <span id="reviewCount"></span></button></div>
 <section class="mission"><div class="mission-head"><b>今日のミッション</b><span id="missionReward">+25 XP</span></div><div class="mission-line" id="missionText"></div><div class="mini-bar"><i id="missionBar"></i></div></section>
+<section class="mission weekly-mission"><div class="mission-head"><b>今週のミッション</b><span>+100 XP</span></div><div class="mission-line" id="weeklyMissionText"></div><div class="mini-bar"><i id="weeklyMissionBar"></i></div></section>
 </main>
 <main id="trophyPage" class="view" hidden>
 <button class="back pageBack">← ホームへ戻る</button>
@@ -73,7 +75,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 
 <div class="book-filters">
 <input id="wordSearch" type="search" placeholder="英単語・日本語で検索">
-<select id="bookCourse"><option value="all">すべてのコース</option><option value="daily">日常英語</option><option value="software">ソフト英語</option></select>
+<select id="bookCourse"><option value="all">すべてのコース</option><option value="daily">日常英語</option><option value="software">WEB英語</option></select>
 <select id="bookPos"><option value="all">すべての品詞</option><option value="noun">名詞</option><option value="verb">動詞</option><option value="adjective">形容詞</option><option value="adverb">副詞</option><option value="preposition">前置詞</option><option value="conjunction">接続詞</option></select>
 </div>
 <div class="vocab-list" id="vocabList"></div>
@@ -408,10 +410,10 @@ software:`account|noun|アカウント
 action|noun|操作
 address|noun|アドレス
 alert|noun|警告
-animation|noun|アニメーション
+animation|noun|動き
 app|noun|アプリ
 application|noun|アプリケーション
-archive|noun|アーカイブ
+archive|noun|保管庫
 asset|noun|素材
 audio|noun|音声
 background|noun|背景
@@ -419,21 +421,21 @@ backup|noun|バックアップ
 badge|noun|バッジ
 bar|noun|バー
 branch|noun|ブランチ
-browser|noun|ブラウザー
+browser|noun|Web閲覧ソフト
 build|noun|ビルド
 button|noun|ボタン
 cache|noun|キャッシュ
 camera|noun|カメラ
-canvas|noun|キャンバス
-category|noun|カテゴリー
-checkbox|noun|チェックボックス
+canvas|noun|作業領域
+category|noun|分類
+checkbox|noun|チェック欄
 class|noun|クラス
 cloud|noun|クラウド
 code|noun|コード
 color|noun|色
 command|noun|コマンド
-commit|noun|コミット
-component|noun|コンポーネント
+commit|noun|変更の記録
+component|noun|部品
 configuration|noun|設定
 connection|noun|接続
 console|noun|コンソール
@@ -443,17 +445,17 @@ control|noun|コントロール
 copy|noun|コピー
 cursor|noun|カーソル
 data|noun|データ
-database|noun|データベース
+database|noun|情報を管理する仕組み
 debug|noun|デバッグ
 default|noun|初期設定
 design|noun|デザイン
 device|noun|端末
-directory|noun|ディレクトリ
+directory|noun|フォルダー
 display|noun|表示
 document|noun|ドキュメント
-download|noun|ダウンロード
+download|noun|保存
 drag|noun|ドラッグ
-editor|noun|エディター
+editor|noun|編集画面
 effect|noun|効果
 element|noun|要素
 error|noun|エラー
@@ -462,8 +464,8 @@ export|noun|書き出し
 extension|noun|拡張機能
 feature|noun|機能
 file|noun|ファイル
-filter|noun|フィルター
-folder|noun|フォルダー
+filter|noun|絞り込み
+folder|noun|保存場所
 font|noun|フォント
 frame|noun|フレーム
 function|noun|関数
@@ -476,7 +478,7 @@ image|noun|画像
 import|noun|読み込み
 index|noun|インデックス
 input|noun|入力
-interface|noun|インターフェース
+interface|noun|操作画面
 issue|noun|課題
 item|noun|項目
 key|noun|キー
@@ -506,7 +508,7 @@ password|noun|パスワード
 path|noun|パス
 permission|noun|権限
 plugin|noun|プラグイン
-preview|noun|プレビュー
+preview|noun|表示見本
 profile|noun|プロフィール
 project|noun|プロジェクト
 property|noun|プロパティ
@@ -514,7 +516,7 @@ publish|noun|公開
 record|noun|記録
 refresh|noun|更新
 release|noun|リリース
-repository|noun|リポジトリ
+repository|noun|コードの保管場所
 request|noun|リクエスト
 resource|noun|リソース
 response|noun|応答
@@ -545,38 +547,38 @@ sync|noun|同期
 system|noun|システム
 tab|noun|タブ
 task|noun|タスク
-template|noun|テンプレート
+template|noun|ひな形
 text|noun|テキスト
 theme|noun|テーマ
 tool|noun|ツール
 toolbar|noun|ツールバー
 update|noun|更新
-upload|noun|アップロード
+upload|noun|データの送信
 user|noun|ユーザー
 version|noun|バージョン
 view|noun|表示
 viewport|noun|ビューポート
 warning|noun|警告
 window|noun|ウィンドウ
-workflow|noun|ワークフロー
+workflow|noun|作業の流れ
 workspace|noun|ワークスペース
 add|verb|追加する
 apply|verb|適用する
 attach|verb|添付する
 browse|verb|閲覧する
-cancel|verb|キャンセルする
+cancel|verb|取り消す
 check|verb|確認する
-click|verb|クリックする
+click|verb|押す
 close|verb|閉じる
 connect|verb|接続する
-copy|verb|コピーする
+copy|verb|複製する
 create|verb|作成する
 cut|verb|切り取る
 delete|verb|削除する
-deploy|verb|デプロイする
+deploy|verb|公開する
 disable|verb|無効にする
-download|verb|ダウンロードする
-drag|verb|ドラッグする
+download|verb|保存する
+drag|verb|つかんで動かす
 edit|verb|編集する
 enable|verb|有効にする
 export|verb|書き出す
@@ -591,9 +593,9 @@ merge|verb|統合する
 move|verb|移動する
 open|verb|開く
 paste|verb|貼り付ける
-preview|verb|プレビューする
+preview|verb|事前に確認する
 publish|verb|公開する
-refresh|verb|更新する
+refresh|verb|再読み込みする
 remove|verb|取り除く
 rename|verb|名前を変更する
 replace|verb|置き換える
@@ -611,12 +613,12 @@ submit|verb|送信する
 switch|verb|切り替える
 sync|verb|同期する
 update|verb|更新する
-upload|verb|アップロードする
-access|noun|アクセス
+upload|verb|送信する
+access|noun|利用
 algorithm|noun|アルゴリズム
 API|noun|API
 array|noun|配列
-avatar|noun|アバター
+avatar|noun|利用者アイコン
 axis|noun|軸
 bit|noun|ビット
 block|noun|ブロック
@@ -626,7 +628,7 @@ channel|noun|チャンネル
 chart|noun|チャート
 clip|noun|クリップ
 client|noun|クライアント
-clipboard|noun|クリップボード
+clipboard|noun|コピー内容の一時保存場所
 column|noun|列
 comment|noun|コメント
 compiler|noun|コンパイラー
@@ -637,7 +639,7 @@ dimension|noun|寸法
 engine|noun|エンジン
 environment|noun|環境
 expression|noun|式
-feedback|noun|フィードバック
+feedback|noun|反応
 field|noun|フィールド
 grid|noun|グリッド
 handle|noun|ハンドル
@@ -658,16 +660,16 @@ vertex|noun|頂点
 access|verb|アクセスする
 activate|verb|有効にする
 align|verb|整列する
-animate|verb|アニメーションを付ける
+animate|verb|動きを付ける
 append|verb|末尾に追加する
-compile|verb|コンパイルする
+compile|verb|実行できる形に変換する
 confirm|verb|確認する
 convert|verb|変換する
 duplicate|verb|複製する
-fetch|verb|取得する
-format|verb|書式設定する
+fetch|verb|取り出す
+format|verb|形を整える
 hide|verb|隠す
-launch|verb|起動する
+launch|verb|立ち上げる
 lock|verb|ロックする
 process|verb|処理する
 pull|verb|取り込む
@@ -676,7 +678,7 @@ undo|verb|元に戻す
 validate|verb|検証する
 uninstall|verb|アンインストールする
 inspect|verb|調べる
-available|adjective|利用できる
+available|adjective|使える
 basic|adjective|基本的な
 disabled|adjective|無効な
 enabled|adjective|有効な
@@ -688,7 +690,7 @@ selected|adjective|選択された
 simple|adjective|簡単な
 temporary|adjective|一時的な
 valid|adjective|有効な
-automatically|adverb|自動的に
+automatically|adverb|自動で
 manually|adverb|手動で
 successfully|adverb|正常に
 before|preposition|〜の前に
@@ -737,14 +739,16 @@ const trophyDefs=[
 {id:"daily30",group:"days",name:"学習日数・銀",rank:"銀",target:30,how:"30日間、クイズに回答する",test:s=>s.daysStudied.length>=30},
 {id:"daily100",group:"days",name:"学習日数・金",rank:"金",target:100,how:"100日間、クイズに回答する",test:s=>s.daysStudied.length>=100},
 {id:"first",group:"first",name:"冒険のはじまり",rank:"記念",target:1,how:"クイズに1問回答する",test:s=>s.answers>0},
-{id:"courseBoth",group:"courses",name:"二つの世界",rank:"記念",target:1,how:"日常英語とソフト英語の両方で問題に回答する",test:s=>s.coursesSeen.daily&&s.coursesSeen.software},
+{id:"courseBoth",group:"courses",name:"二つの世界",rank:"記念",target:1,how:"日常英語とWEB英語の両方で問題に回答する",test:s=>s.coursesSeen.daily&&s.coursesSeen.software},
 {id:"perfect",group:"perfect",name:"全問正解・銅",rank:"銅",target:1,how:"1回のクイズで全問正解する",test:s=>s.perfectSessions>=1},
 {id:"perfect10",group:"perfect",name:"全問正解・銀",rank:"銀",target:10,how:"全問正解のクイズを10回達成する",test:s=>s.perfectSessions>=10},
 {id:"secretPerfect3",group:"secret",name:"三つ星の冒険者",rank:"シークレット",target:3,how:"全問正解のクイズを3回達成する",secret:true,test:s=>s.perfectSessions>=3}
 ];
 function today(){return new Date().toLocaleDateString("sv-SE")}
-function fresh(){return{xp:0,streak:0,lastLogin:"",loginDays:[],daysStudied:[],answers:0,correct:0,reviewAnswers:0,perfectSessions:0,mastery:{},lastSeen:{},trophies:[],coursesSeen:{daily:false,software:false},mission:{date:"",answered:0,correct:0,done:false},bonusDates:[]}}
+function weekStart(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toLocaleDateString("sv-SE")}
+function fresh(){return{xp:0,streak:0,lastLogin:"",loginDays:[],daysStudied:[],answers:0,correct:0,reviewAnswers:0,perfectSessions:0,mastery:{},lastSeen:{},trophies:[],coursesSeen:{daily:false,software:false},mission:{date:"",answered:0,correct:0,done:false},weeklyMission:{week:weekStart(),correct:0,done:false},bonusDates:[]}}
 let state;try{state={...fresh(),...(JSON.parse(localStorage.getItem("wordquest-v1"))||{})}}catch{state=fresh()}
+function ensureWeeklyMission(){const week=weekStart();if(!state.weeklyMission||state.weeklyMission.week!==week)state.weeklyMission={week,correct:0,done:false}}
 function save(){localStorage.setItem("wordquest-v1",JSON.stringify(state));renderHome()}
 function mastered(s=state){return Object.values(s.mastery).filter(x=>x.dates&&x.dates.length>=3).length}
 function level(){return Math.floor(state.xp/100)+1}
@@ -753,6 +757,7 @@ function checkTrophies(){const unlocked=[];for(const t of trophyDefs){if(!state.
 function showModal(icon,title,body){const modal=document.querySelector(".modal"),mascot=document.getElementById("modalMascot");const poses={welcome:"assets/memoru.png?v=3",perfect:"assets/memoru-cheer.png?v=1",encourage:"assets/memoru-encourage.png?v=1",trophy:"assets/memoru-trophy.png?v=1"};const src=poses[icon];modal.classList.toggle("has-mascot",!!src);if(src)mascot.src=src;document.getElementById("modalTitle").textContent=title;document.getElementById("modalBody").innerHTML=body;document.getElementById("modal").classList.add("show")}
 function closeModal(){document.getElementById("modal").classList.remove("show")}
 function dailyLogin(){
+ ensureWeeklyMission();
  const d=today();if(state.mission.date!==d)state.mission={date:d,answered:0,correct:0,done:false};
  if(state.lastLogin===d)return;
  const prev=new Date();prev.setDate(prev.getDate()-1);const yd=prev.toLocaleDateString("sv-SE");
@@ -773,6 +778,8 @@ function renderHome(){
  const due=Object.entries(state.mastery).filter(([id,m])=>m.due&&m.due<=Date.now()).length;document.getElementById("reviewCount").textContent=due?"("+due+")":"";
  const m=state.mission;document.getElementById("missionText").textContent=m.done?"達成":"回答 "+Math.min(10,m.answered)+"/10 ・ 正解 "+Math.min(5,m.correct)+"/5";
  document.getElementById("missionBar").style.width=(Math.min(1,(m.answered+m.correct)/15)*100)+"%";
+ const wm=state.weeklyMission;document.getElementById("weeklyMissionText").textContent=wm.done?"達成":"正解 "+Math.min(50,wm.correct)+"/50";
+ document.getElementById("weeklyMissionBar").style.width=(Math.min(50,wm.correct)/50*100)+"%";
 }
 function trophyMark(id){
  const p={first:"M16 5l2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z",
@@ -834,7 +841,7 @@ function renderVocabulary(){
  .filter(x=>(selectedCourse==="all"||x.word.course===selectedCourse)&&(selectedBookPos==="all"||x.word.pos===selectedBookPos)&&(!search||(x.word.en+" "+x.word.ja).toLowerCase().includes(search)))
  .sort((a,b)=>a.word.en.localeCompare(b.word.en));
  document.getElementById("vocabCount").textContent=entries.length+"語";
- document.getElementById("vocabList").innerHTML=entries.length?entries.map(({word:w,record:m})=>'<article class="vocab-card"><span class="vocab-en">'+esc(w.en)+' <span class="muted" style="font-size:10px">'+esc(posLabels[w.pos]||"")+'</span></span><span class="'+(m.dates.length>=3?"mastered-tag":"muted")+'">'+(m.dates.length>=3?"習得":"練習中")+'</span><span class="vocab-ja">'+esc(w.ja)+'</span><span class="vocab-meta">'+(w.course==="daily"?"日常英語":"ソフト英語")+" ・ 正解した日 "+m.dates.length+"日</span></article>").join(""):'<div class="empty-book">条件に合う単語はありません。クイズで正解すると、ここに登録されます。</div>';
+ document.getElementById("vocabList").innerHTML=entries.length?entries.map(({word:w,record:m})=>'<article class="vocab-card"><span class="vocab-en">'+esc(w.en)+' <span class="muted" style="font-size:10px">'+esc(posLabels[w.pos]||"")+'</span></span><span class="'+(m.dates.length>=3?"mastered-tag":"muted")+'">'+(m.dates.length>=3?"習得":"練習中")+'</span><span class="vocab-ja">'+esc(w.ja)+'</span><span class="vocab-meta">'+(w.course==="daily"?"日常英語":"WEB英語")+" ・ 正解した日 "+m.dates.length+"日</span></article>").join(""):'<div class="empty-book">条件に合う単語はありません。クイズで正解すると、ここに登録されます。</div>';
 }
 function showView(id){
  document.querySelectorAll(".view").forEach(view=>{const active=view.id===id;view.hidden=!active;view.classList.toggle("show",active)});
@@ -857,7 +864,7 @@ function start(review=false){
  pool=pool.sort(()=>Math.random()-.5);
  session=pool.slice(0,Math.min(10,pool.length));current=0;score=0;answered=false;
  showView("quiz");
- document.getElementById("quizMode").textContent=(course==="daily"?"日常英語":"ソフト英語")+" ・ "+(review?"復習":"新しい単語");
+ document.getElementById("quizMode").textContent=(course==="daily"?"日常英語":"WEB英語")+" ・ "+(review?"復習":"新しい単語");
  showQuestion();
 }
 function showQuestion(){
@@ -873,9 +880,11 @@ function answer(btn,ok){
  const fb=document.getElementById("feedback");fb.className="feedback show "+(ok?"good":"bad");
  if(ok){score++;state.xp+=10;state.correct++;fb.innerHTML="<b>正解 +10 XP</b><br><strong>"+esc(w.en)+"</strong> は「"+esc(w.ja)+"」。"}else{state.xp+=3;fb.innerHTML="<b>おしい！ +3 XP</b><br>正解は「"+esc(w.ja)+"」。また復習で会おう。"}
  state.answers++;if(isReview)state.reviewAnswers++;state.coursesSeen[course]=true;
- const d=today();if(!state.daysStudied.includes(d))state.daysStudied.push(d);
+ const d=today();ensureWeeklyMission();if(!state.daysStudied.includes(d))state.daysStudied.push(d);
  const m=state.mission;if(m.date!==d)state.mission={date:d,answered:0,correct:0,done:false};
  state.mission.answered++;if(ok)state.mission.correct++;
+ state.weeklyMission.correct+=ok?1:0;
+ if(!state.weeklyMission.done&&state.weeklyMission.correct>=50){state.weeklyMission.done=true;state.xp+=100;fb.innerHTML+="<br><b>ウィークリーミッション達成 +100 XP</b>"}
  let record=state.mastery[w.id]||{dates:[],due:0,updated:0};if(ok&&!record.dates.includes(d))record.dates.push(d);
  record.updated=Date.now();record.due=Date.now()+(record.dates.length>=3?7:record.dates.length===2?2:1)*86400000;state.mastery[w.id]=record;
  if(!state.mission.done&&state.mission.answered>=10&&state.mission.correct>=5){state.mission.done=true;state.xp+=25;fb.innerHTML+="<br><b>ミッション達成 +25 XP</b>"}
