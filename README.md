@@ -1,19 +1,14 @@
-# Word Quest
+# メモルの単語ノート
 
-A mobile-friendly English vocabulary learning game for personal use.
+自分用の英単語学習アプリです。ルーズリーフのページと、賢い羊のメモルをモチーフにしています。
 
 ## Features
 
-- Daily English and software English courses
-- Multiple-choice quizzes with noun, verb, adjective, adverb, preposition, conjunction, or mixed practice
-- Daily login XP, streaks, levels, trophies, missions, and combo rewards
-- A separate trophy collection page showing unlock conditions, including a hidden secret trophy
-- A vocabulary book listing words answered correctly, with course, part-of-speech, and text filters
-- Review scheduling; a word is counted as mastered after correct answers on three different days
-- Progress saved in the current browser with localStorage
+- 日常英語・ソフト英語の4択クイズ
+- 品詞別の出題と復習
+- ログインボーナス、連続日数、経験値、ミッション、トロフィー
+- 入手方法を表示するトロフィー一覧とシークレットトロフィー
+- 正解した単語を検索・絞り込みできる単語帳
+- 学習データは利用中のブラウザに保存
 
-## Start
-
-Open `index.html` in a browser. To publish it with GitHub Pages, open **Settings → Pages**, choose **Deploy from a branch**, then select `main` and `/(root)`. After it is published, open the site in Safari and use **Share → Add to Home Screen** for an app-like shortcut.
-
-Progress currently stays in the browser on the device where you use it. There is no account or cross-device sync in this first version.
+GitHub Pagesで公開し、iPhoneのSafariからホーム画面に追加して使えます。

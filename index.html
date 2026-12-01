@@ -6,97 +6,63 @@
 <meta name="theme-color" content="#17152d">
 <title>Word Quest — 英単語アドベンチャー</title>
 <style>
-:root{--bg:#17152d;--card:#24213f;--card2:#2c2850;--ink:#f7f5ff;--muted:#b7b2d1;--gold:#ffd76b;--pink:#ff8fb1;--mint:#80e6c0;--blue:#9bbdff;--line:#ffffff19;--shadow:0 18px 50px #09081770}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#3c3269 0,transparent 55%),var(--bg);color:var(--ink);font-family:ui-rounded,"Hiragino Maru Gothic ProN",system-ui,-apple-system,sans-serif;min-height:100vh}
-button{font:inherit;color:inherit;cursor:pointer} .wrap{max-width:850px;margin:auto;padding:18px 16px 40px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 18px}
-.brand{display:flex;align-items:center;gap:11px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#ffdc83,#ff9fbd);display:grid;place-items:center;font-size:25px;box-shadow:0 8px 20px #ffb7653c}
-h1{font-size:19px;margin:0;letter-spacing:.3px}.subtitle{font-size:11px;color:var(--muted);margin-top:2px}
-.streak{padding:9px 12px;border:1px solid var(--line);background:#ffffff0b;border-radius:16px;font-weight:800;white-space:nowrap}.streak span{color:var(--gold)}
-.hero{border:1px solid #ffffff20;background:linear-gradient(130deg,#393164,#292346 70%);border-radius:25px;padding:19px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-.hero:after{content:"✦";position:absolute;right:20px;top:-9px;font-size:96px;color:#ffffff0c}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.level{font-size:13px;font-weight:800;color:var(--gold)}.xp{font-size:12px;color:var(--muted)}
-.bar{height:10px;border-radius:99px;background:#17152d9c;margin:10px 0 4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb86b,#ffe17c);border-radius:inherit;transition:width .4s}
-.herofoot{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:13px 0}
-.stat{background:#ffffff0b;border:1px solid var(--line);border-radius:17px;padding:12px;text-align:center}.stat b{display:block;font-size:20px}.stat small{font-size:11px;color:var(--muted)}
-.section-title{display:flex;align-items:center;justify-content:space-between;margin:19px 2px 10px;font-size:15px;font-weight:900}.hint{font-weight:500;color:var(--muted);font-size:11px}
-.courses{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.course{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:15px;text-align:left;transition:.18s;box-shadow:0 8px 22px #08071733}
-.course:hover,.course.active{transform:translateY(-2px);border-color:#ffd76b9c;background:linear-gradient(145deg,#373153,#272341)}
-.course .emoji{font-size:25px}.course b{display:block;margin:8px 0 3px}.course small{color:var(--muted);font-size:11px;line-height:1.5}.course .count{float:right;color:var(--gold);font-size:11px}
-.filters{display:flex;gap:7px;overflow:auto;padding:2px 0 8px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}
-.chip{white-space:nowrap;background:#ffffff0b;border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:12px;color:var(--muted)}
-.chip.active{background:#ffd76b;color:#29213b;border-color:#ffd76b;font-weight:900}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:11px 0 6px}
-.primary,.secondary{border:0;border-radius:16px;padding:13px 12px;font-weight:900}.primary{background:linear-gradient(100deg,#ffd76b,#ffb774);color:#29213b;box-shadow:0 8px 20px #ffb76524}.secondary{background:#ffffff0d;border:1px solid var(--line)}
-.mission,.collection{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin-top:10px}
-.mission-head{display:flex;justify-content:space-between;align-items:center}.mission-head b{font-size:13px}.mission-head span{font-size:11px;color:var(--gold)}
-.mission-line{font-size:12px;color:var(--muted);margin-top:8px}.mini-bar{height:6px;border-radius:99px;background:#16142a;margin-top:8px;overflow:hidden}.mini-bar i{display:block;height:100%;background:var(--mint);border-radius:99px;transition:width .3s}
-.trophies{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.trophy{background:#ffffff08;border:1px solid var(--line);border-radius:15px;padding:10px 6px;text-align:center;opacity:.42;filter:grayscale(1)}.trophy.won{opacity:1;filter:none;border-color:#ffd76b57;background:#ffd76b0e}.trophy .ico{font-size:22px}.trophy small{display:block;font-size:10px;color:var(--muted);margin-top:4px}
-footer{text-align:center;color:#8e88ad;font-size:10px;margin:22px 0}
-.view{display:none}.view.show{display:block}
-.back{border:0;background:transparent;color:var(--muted);padding:6px 0 13px;font-size:13px}
-.quiz-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;margin-bottom:12px}
-.question-card{background:linear-gradient(150deg,#302b53,#24213f);border:1px solid var(--line);border-radius:25px;padding:23px 18px;text-align:center;min-height:185px;display:grid;align-content:center;box-shadow:var(--shadow)}
-.pos-label{font-size:11px;color:var(--gold);font-weight:900;letter-spacing:1px}.word{font-size:clamp(34px,9vw,52px);font-weight:950;margin:9px 0 3px;overflow-wrap:anywhere}.word-sub{color:var(--muted);font-size:12px}
-.choices{display:grid;gap:9px;margin:15px 0}.choice{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;font-size:15px;font-weight:750;transition:.15s}.choice:hover{border-color:var(--blue);background:#302b53}.choice.selected{border-color:var(--gold);background:#ffd76b18}.choice.correct{border-color:var(--mint);background:#80e6c017}.choice.wrong{border-color:var(--pink);background:#ff8fb11a}.choice:disabled{cursor:default}
-.feedback{display:none;border-radius:16px;padding:13px 14px;font-size:13px;line-height:1.65;margin:6px 0 12px}.feedback.show{display:block}.feedback.good{background:#80e6c014;border:1px solid #80e6c05c}.feedback.bad{background:#ff8fb112;border:1px solid #ff8fb15c}.feedback b{font-size:15px}
-.quiz-actions{display:grid;grid-template-columns:1fr;gap:9px}.muted{color:var(--muted)}.empty{text-align:center;padding:27px;color:var(--muted)}
-.modal-bg{position:fixed;inset:0;background:#080716bb;display:none;place-items:center;padding:20px;z-index:5}.modal-bg.show{display:grid}.modal{max-width:360px;width:100%;background:linear-gradient(145deg,#393260,#24213f);border:1px solid #ffffff30;border-radius:25px;padding:24px;text-align:center;box-shadow:var(--shadow);animation:pop .25s ease}.modal .big{font-size:54px}.modal h2{margin:8px 0}.modal p{color:var(--muted);font-size:13px;line-height:1.6}.modal button{width:100%;margin-top:9px}
-@keyframes pop{from{transform:scale(.88);opacity:0}to{transform:scale(1);opacity:1}}
-.page-links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
-.page-link{display:flex;align-items:center;gap:10px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 12px}
-.page-link:hover{border-color:#ffd76b8a;background:var(--card2)}.page-icon{font-size:24px}.page-link b,.page-link small{display:block}.page-link b{font-size:13px}.page-link small{font-size:10px;color:var(--muted);margin-top:3px}.arrow{margin-left:auto;font-size:24px;color:var(--muted)}
-.page-heading{font-size:20px;margin-top:8px}.page-intro{color:var(--muted);font-size:12px;margin:0 0 13px}
-.trophy-list,.vocab-list{display:grid;gap:10px}.trophy-card,.vocab-card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:13px 14px}
-.trophy-card.unlocked{border-color:#ffd76b6b;background:linear-gradient(120deg,#ffd76b12,var(--card))}
-.trophy-top{display:flex;align-items:center;gap:11px}.trophy-icon{width:42px;height:42px;border-radius:14px;background:#ffffff0b;display:grid;place-items:center;font-size:22px;flex:none}
-.trophy-name{font-weight:900;font-size:14px}.trophy-state{margin-left:auto;font-size:10px;color:var(--muted);white-space:nowrap}.trophy-card.unlocked .trophy-state{color:var(--gold)}
-.trophy-how{font-size:12px;color:var(--muted);padding-left:53px;margin-top:7px;line-height:1.5}
-.book-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
-.book-filters input,.book-filters select{min-width:0;background:#ffffff0b;border:1px solid var(--line);border-radius:13px;color:var(--ink);padding:11px 12px;font:inherit;font-size:12px}
-.book-filters input{grid-column:1/-1}.book-filters option{background:#24213f}
-.vocab-card{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center}
-.vocab-en{font-size:17px;font-weight:900}.vocab-ja{font-size:14px}.vocab-meta{grid-column:1/-1;color:var(--muted);font-size:10px}
-.mastered-tag{font-size:10px;color:var(--mint);border:1px solid #80e6c04a;border-radius:99px;padding:4px 8px}
-.empty-book{background:var(--card);border:1px dashed var(--line);border-radius:17px;padding:22px;text-align:center;color:var(--muted);font-size:12px}
-@media(max-width:420px){.page-links{grid-template-columns:1fr}.book-filters{grid-template-columns:1fr}.book-filters input{grid-column:auto}}
-@media(min-width:650px){.wrap{padding:28px 22px 50px}.hero{padding:22px 25px}.choices{grid-template-columns:1fr 1fr}.trophies{grid-template-columns:repeat(6,1fr)}}
+:root{--paper:#fffdf8;--bg:#eee9df;--ink:#39363a;--muted:#817982;--lav:#b7a2d6;--lav-dark:#7e6a9c;--pink:#e2a9b0;--mint:#76a68a;--line:#d5e5ee;--shadow:0 10px 28px #54472a12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-rounded,"Hiragino Maru Gothic ProN",system-ui,-apple-system,sans-serif;min-height:100vh}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+.wrap{max-width:850px;margin:18px auto 36px;padding:17px 22px 38px 62px;min-height:calc(100vh - 54px);position:relative;background-color:var(--paper);background-image:linear-gradient(90deg,transparent 46px,#e6b8bd 46px 47px,transparent 47px),repeating-linear-gradient(to bottom,transparent 0 31px,#d5e5ee 31px 32px);box-shadow:0 2px 14px #55472a14;border:1px solid #e2dccf;border-radius:8px;overflow:hidden}
+.wrap:before{content:"";position:absolute;z-index:0;left:12px;top:17px;bottom:17px;width:15px;pointer-events:none;background:radial-gradient(circle at 50% 10px,#e8e0d3 0 5px,#fffdf8 5.5px 6.7px,transparent 7px) 0 0/15px 58px repeat-y}.wrap>*{position:relative;z-index:1}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 16px;padding-bottom:9px;border-bottom:1px solid #d6cfe1}.brand{display:flex;align-items:center;gap:9px;min-width:0}.mascot{width:62px;height:78px;object-fit:contain;flex:none}h1{font-size:18px;margin:0;letter-spacing:.2px}
+.streak{padding:8px 10px;border:1px solid #ded5e7;background:#fffdfa;border-radius:9px;font-weight:800;font-size:12px;white-space:nowrap}.streak span{color:var(--lav-dark)}
+.hero{border:1px solid #ded6e6;background:#fffefa;border-left:3px solid var(--lav);border-radius:9px;padding:15px 17px;box-shadow:var(--shadow)}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.level{font-size:13px;font-weight:850;color:var(--lav-dark)}.xp{font-size:12px;color:var(--muted)}
+.bar{height:9px;border-radius:99px;background:#e8e3dd;margin:10px 0 4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#bba9d6,#d7c6eb);border-radius:inherit;transition:width .4s}.herofoot{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.stat{background:#fffefa;border:1px solid #e2ddd2;border-radius:8px;padding:10px;text-align:center}.stat b{display:block;font-size:19px;color:var(--lav-dark)}.stat small{font-size:10px;color:var(--muted)}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:17px 1px 9px;font-size:15px;font-weight:900}.hint{font-weight:600;color:var(--muted);font-size:11px}
+.courses{display:grid;grid-template-columns:1fr 1fr;gap:9px}.course{border:1px solid #ddd7cf;border-left:3px solid #d2c5e5;background:#fffefa;border-radius:8px;padding:13px;text-align:left;transition:.15s}.course[data-course="software"]{border-left-color:#b7cbd8}.course:hover,.course.active{border-color:var(--lav);background:#f7f2fb;transform:translateY(-1px)}.course .count{float:right;color:var(--lav-dark);font-size:11px;font-weight:800}.course b{display:block;margin-top:5px;font-size:15px}
+.filters{display:flex;gap:6px;overflow:auto;padding:2px 0 7px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}.chip{white-space:nowrap;background:#fffefa;border:1px solid #ddd7cf;border-radius:7px;padding:7px 10px;font-size:11px;color:var(--muted)}.chip.active{background:#ebe4f4;color:#55486d;border-color:#b7a2d6;font-weight:900}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0 5px}.primary,.secondary{border-radius:8px;padding:11px 12px;font-weight:850}.primary{background:#d9cde9;color:#40384c;border:1px solid #c8b8df}.primary:hover{background:#ccbadd}.secondary{background:#fffefa;border:1px solid #d8d0c4}
+.mission{background:#fffefa;border:1px solid #e2ddd2;border-radius:8px;padding:12px;margin-top:9px}.mission-head{display:flex;justify-content:space-between;align-items:center}.mission-head b{font-size:12px}.mission-head span{font-size:11px;color:var(--lav-dark);font-weight:800}.mission-line{font-size:11px;color:var(--muted);margin-top:7px}.mini-bar{height:5px;border-radius:99px;background:#e8e3dd;margin-top:7px;overflow:hidden}.mini-bar i{display:block;height:100%;background:var(--mint);border-radius:99px;transition:width .3s}
+.page-links{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0}.page-link{display:flex;align-items:center;gap:10px;text-align:left;background:#fffefa;border:1px solid #ddd7cf;border-radius:8px;padding:11px}.page-link:hover{border-color:var(--lav)}.page-icon{width:25px;height:25px;stroke:#746485;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.page-link b,.page-link small{display:block}.page-link b{font-size:12px}.page-link small{font-size:10px;color:var(--muted);margin-top:3px}.arrow{margin-left:auto;font-size:20px;color:var(--muted)}
+.view{display:none}.view.show{display:block}.back{border:0;background:transparent;color:var(--muted);padding:4px 0 10px;font-size:12px}.page-heading{font-size:19px;margin-top:7px}.page-intro{display:none}
+.trophy-list,.vocab-list{display:grid;gap:8px}.trophy-card,.vocab-card{background:#fffefa;border:1px solid #e2ddd2;border-radius:8px;padding:11px 12px}.trophy-card.unlocked{border-color:#b8a2d6;background:#faf7fd}.trophy-top{display:flex;align-items:center;gap:10px}.trophy-icon{width:38px;height:38px;border-radius:50%;background:#f0ebf5;display:grid;place-items:center;flex:none}.trophy-icon svg{width:24px;height:24px;stroke:#7b688e;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.trophy-card.unlocked .trophy-icon{background:#e8ddf3}.trophy-name{font-weight:900;font-size:13px}.trophy-state{margin-left:auto;font-size:10px;color:var(--muted);white-space:nowrap}.trophy-card.unlocked .trophy-state{color:#6d5888}.trophy-how{font-size:11px;color:var(--muted);padding-left:48px;margin-top:5px;line-height:1.4}
+.book-filters{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}.book-filters input,.book-filters select{min-width:0;background:#fffefa;border:1px solid #ddd7cf;border-radius:7px;padding:9px 10px;font-size:11px}.book-filters input{grid-column:1/-1}.vocab-card{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center}.vocab-en{font-size:15px;font-weight:900}.vocab-ja{font-size:13px}.vocab-meta{grid-column:1/-1;color:var(--muted);font-size:10px}.mastered-tag{font-size:9px;color:#527e66;border:1px solid #a9ccb4;border-radius:99px;padding:3px 7px}.empty-book{background:#fffefa;border:1px dashed #d6cfe1;border-radius:8px;padding:18px;text-align:center;color:var(--muted);font-size:12px}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;margin-bottom:9px}.question-card{background:#fffefa;border:1px solid #ded8cf;border-left:3px solid var(--lav);border-radius:8px;padding:22px 16px;text-align:center;min-height:150px;display:grid;align-content:center;box-shadow:var(--shadow)}.pos-label{font-size:10px;color:var(--lav-dark);font-weight:900;letter-spacing:.4px}.word{font-size:clamp(34px,9vw,50px);font-weight:950;margin:7px 0;overflow-wrap:anywhere}.word-sub{display:none}.choices{display:grid;gap:7px;margin:12px 0}.choice{background:#fffefa;border:1px solid #ddd7cf;border-radius:7px;padding:12px;text-align:left;font-size:14px;font-weight:700;transition:.12s}.choice:before{content:"";display:inline-block;width:13px;height:13px;border:1px solid #aaa0ad;border-radius:3px;vertical-align:-2px;margin-right:9px}.choice:hover{border-color:var(--lav);background:#faf7fd}.choice.correct{border-color:#75a58a;background:#f1f8f2}.choice.correct:before{background:#79a78b;border-color:#79a78b;box-shadow:inset 0 0 0 3px #f1f8f2}.choice.wrong{border-color:#d9959f;background:#fff6f6}.choice:disabled{cursor:default}.feedback{display:none;border-radius:7px;padding:10px 12px;font-size:12px;line-height:1.5;margin:5px 0 10px}.feedback.show{display:block}.feedback.good{background:#f0f7f1;border:1px solid #b8d1bd}.feedback.bad{background:#fff6f5;border:1px solid #e2b7b8}.feedback b{font-size:14px}.quiz-actions{display:grid;gap:8px}
+.modal-bg{position:fixed;inset:0;background:#514b5570;display:none;place-items:center;padding:18px;z-index:5}.modal-bg.show{display:grid}.modal{max-width:350px;width:100%;background:#fffdf8;border:1px solid #d8cfe3;border-radius:10px;padding:20px;text-align:center;box-shadow:0 12px 36px #3e354533;animation:pop .2s ease}.modal .big{display:none}.modal h2{margin:4px 0 8px;font-size:18px}.modal p{color:var(--muted);font-size:12px;line-height:1.55}.modal button{width:100%;margin-top:7px}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+@media(min-width:650px){.wrap{padding:20px 28px 42px 68px}.courses{gap:12px}.course{padding:15px}.choices{grid-template-columns:1fr 1fr}.trophy-list{grid-template-columns:1fr 1fr}}
+@media(max-width:470px){.wrap{margin:0 auto;padding:13px 12px 28px 52px;border-radius:0;min-height:100vh}.mascot{width:50px;height:65px}h1{font-size:15px}.streak{font-size:10px;padding:7px}.stats{gap:5px}.stat{padding:8px 4px}.stat b{font-size:16px}.stat small{font-size:9px}.page-links{grid-template-columns:1fr}.book-filters{grid-template-columns:1fr}.book-filters input{grid-column:auto}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><div class="brand"><div class="logo">🧭</div><div><h1>Word Quest</h1></div></div><div id="streak" class="streak">🔥 <span>0</span>日</div></header>
+<header><div class="brand"><img class="mascot" src="assets/memoru.png" alt="メモル"><div><h1>メモルの単語ノート</h1></div></div><div id="streak" class="streak">連続 <span>0</span> 日</div></header>
 <main id="home" class="view show">
 <section class="hero"><div class="row"><div class="level" id="level">Lv. 1 はじめの冒険</div><div class="xp" id="xptext">0 XP</div></div><div class="bar"><i id="xpbar"></i></div><div class="herofoot"><span>次のレベルまで</span><span id="nextxp">100 XP</span></div></section>
 <div class="stats"><div class="stat"><b id="mastered">0</b><small>覚えた単語</small></div><div class="stat"><b id="totalxp">0</b><small>経験値</small></div><div class="stat"><b id="trophycount">0</b><small>トロフィー</small></div></div>
-<div class="section-title">今日の冒険 <span class="hint" id="dateLabel"></span></div>
+<div class="section-title">学習コース <span class="hint" id="dateLabel"></span></div>
 <div class="courses">
-<button class="course active" data-course="daily"><span class="count" id="dailyCount"></span><span class="emoji">☀️</span><b>日常英語</b><small>毎日の会話や文章で出会う単語</small></button>
-<button class="course" data-course="software"><span class="count" id="softwareCount"></span><span class="emoji">🛠️</span><b>ソフト英語</b><small>画面の操作、ファイル、コード、3Dなど</small></button>
+<button class="course active" data-course="daily"><span class="count" id="dailyCount"></span><b>日常英語</b></button>
+<button class="course" data-course="software"><span class="count" id="softwareCount"></span><b>ソフト英語</b></button>
 </div>
 <div class="section-title">品詞を選ぶ <span class="hint">出題する品詞</span></div>
 <div class="filters" id="posFilters"></div>
-<div class="actions"><button class="primary" id="startBtn">▶ クイズを始める</button><button class="secondary" id="reviewBtn">🔁 復習する <span id="reviewCount"></span></button></div>
-<section class="mission"><div class="mission-head"><b>🎯 今日のミッション</b><span id="missionReward">+25 XP</span></div><div class="mission-line" id="missionText"></div><div class="mini-bar"><i id="missionBar"></i></div></section>
+<div class="actions"><button class="primary" id="startBtn">クイズ開始</button><button class="secondary" id="reviewBtn">復習する <span id="reviewCount"></span></button></div>
+<section class="mission"><div class="mission-head"><b>今日のミッション</b><span id="missionReward">+25 XP</span></div><div class="mission-line" id="missionText"></div><div class="mini-bar"><i id="missionBar"></i></div></section>
 <div class="page-links">
-<button class="page-link" id="openTrophies"><span class="page-icon">🏆</span><span><b>トロフィー一覧</b><small><span id="trophyProgressLink"></span></small></span><span class="arrow">›</span></button>
-<button class="page-link" id="openVocabulary"><span class="page-icon">📖</span><span><b>単語帳</b><small><span id="vocabCountLink"></span></small></span><span class="arrow">›</span></button>
+<button class="page-link" id="openTrophies"><svg class="page-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M10 5h12v8a6 6 0 0 1-12 0zM10 8H6v3a5 5 0 0 0 5 5M22 8h4v3a5 5 0 0 1-5 5M16 19v5m-6 3h12m-9-3h6"/></svg><span><b>トロフィー一覧</b><small><span id="trophyProgressLink"></span></small></span><span class="arrow">›</span></button>
+<button class="page-link" id="openVocabulary"><svg class="page-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7c4-1 8 0 11 3v17c-3-3-7-4-11-3zM27 7c-4-1-8 0-11 3v17c3-3 7-4 11-3zM16 10v17"/></svg><span><b>単語帳</b><small><span id="vocabCountLink"></span></small></span><span class="arrow">›</span></button>
 </div>
-<footer>学習データはこのブラウザに保存されます</footer>
+
 <footer>進み具合はこのブラウザに保存されます</footer>
 </main>
 <main id="trophyPage" class="view">
 <button class="back pageBack">← ホームへ戻る</button>
 <div class="section-title page-heading">トロフィー一覧 <span class="hint" id="trophySummary"></span></div>
-<p class="page-intro">獲得条件を達成して、コレクションを増やそう。</p>
+
 <div class="trophy-list" id="trophyList"></div>
 </main>
 <main id="vocabPage" class="view">
 <button class="back pageBack">← ホームへ戻る</button>
 <div class="section-title page-heading">単語帳 <span class="hint" id="vocabCount"></span></div>
-<p class="page-intro">クイズで一度以上正解した単語が表示されます。</p>
+
 <div class="book-filters">
 <input id="wordSearch" type="search" placeholder="英単語・日本語で検索">
 <select id="bookCourse"><option value="all">すべてのコース</option><option value="daily">日常英語</option><option value="software">ソフト英語</option></select>
@@ -108,13 +74,13 @@ footer{text-align:center;color:#8e88ad;font-size:10px;margin:22px 0}
 <button class="back" id="backBtn">← ホームへ戻る</button>
 <div class="quiz-top"><span id="quizMode"></span><span id="questionNo"></span></div>
 <div class="bar"><i id="quizBar"></i></div>
-<section class="question-card"><div class="pos-label" id="qPos"></div><div class="word" id="qWord"></div><div class="word-sub">意味を選択</div></section>
+<section class="question-card"><div class="pos-label" id="qPos"></div><div class="word" id="qWord"></div></section>
 <div class="choices" id="choices"></div>
 <div class="feedback" id="feedback"></div>
 <div class="quiz-actions"><button id="nextBtn" class="primary" style="display:none">次へ →</button></div>
 </main>
 </div>
-<div class="modal-bg" id="modal"><section class="modal"><div class="big" id="modalIcon">🎁</div><h2 id="modalTitle"></h2><p id="modalBody"></p><button class="primary" id="modalClose">冒険を続ける</button></section></div>
+<div class="modal-bg" id="modal"><section class="modal"><div class="big" id="modalIcon"></div><h2 id="modalTitle"></h2><p id="modalBody"></p><button class="primary" id="modalClose">冒険を続ける</button></section></div>
 <script>
 const RAW={
 daily:`ability|noun|能力
@@ -756,7 +722,7 @@ function mastered(s=state){return Object.values(s.mastery).filter(x=>x.dates&&x.
 function level(){return Math.floor(state.xp/100)+1}
 function levelName(l){return l<3?"はじめの冒険":l<6?"単語ハンター":l<10?"読解の旅人":l<20?"ことばの達人":"語彙の王"}
 function checkTrophies(){const unlocked=[];for(const t of trophyDefs){if(!state.trophies.includes(t.id)&&t.test(state)){state.trophies.push(t.id);unlocked.push(t)}}return unlocked}
-function showModal(icon,title,body){document.getElementById("modalIcon").textContent=icon;document.getElementById("modalTitle").textContent=title;document.getElementById("modalBody").innerHTML=body;document.getElementById("modal").classList.add("show")}
+function showModal(icon,title,body){document.getElementById("modalTitle").textContent=title;document.getElementById("modalBody").innerHTML=body;document.getElementById("modal").classList.add("show")}
 function closeModal(){document.getElementById("modal").classList.remove("show")}
 function dailyLogin(){
  const d=today(); if(state.mission.date!==d)state.mission={date:d,answered:0,correct:0,done:false};
@@ -765,13 +731,13 @@ function dailyLogin(){
  state.streak=state.lastLogin===yd?state.streak+1:1;state.lastLogin=d;state.loginDays.push(d);state.loginDays=[...new Set(state.loginDays)].slice(-90);
  state.xp+=20;state.bonusDates.push(d);state.bonusDates=state.bonusDates.slice(-90);
  const newT=checkTrophies();localStorage.setItem("wordquest-v1",JSON.stringify(state));renderHome();
- showModal("🎁","ログインボーナス！","今日の冒険を始めよう。<b>+20 XP</b>を受け取ったよ。<br>連続 "+state.streak+" 日目！"+(newT.length?"<br><br>"+newT.map(t=>t.icon+" "+t.name).join("<br>"):""));
+ showModal("","ログインボーナス","+20 XP<br>連続 "+state.streak+" 日");+(newT.length?"<br><br>"+newT.map(t=>t.name).join("<br>"):""));
 }
 dailyLogin();
 let course="daily",selectedPos="all",session=[],current=0,answered=false,score=0,isReview=false;
 const posLabels={noun:"名詞",verb:"動詞",adjective:"形容詞",adverb:"副詞",preposition:"前置詞",conjunction:"接続詞"};
 function renderHome(){
- document.getElementById("streak").innerHTML="🔥 <span>"+state.streak+"</span>日";
+ document.getElementById("streak").innerHTML="連続 <span>"+state.streak+"</span> 日";
  const lv=level();document.getElementById("level").textContent="Lv. "+lv+" "+levelName(lv);document.getElementById("xptext").textContent=state.xp+" XP";
  document.getElementById("xpbar").style.width=(state.xp%100)+"%";document.getElementById("nextxp").textContent=100-(state.xp%100)+" XP";
  document.getElementById("mastered").textContent=mastered(state);document.getElementById("totalxp").textContent=state.xp;document.getElementById("trophycount").textContent=state.trophies.length;
@@ -780,16 +746,30 @@ function renderHome(){
  const known=Object.values(state.mastery).filter(m=>m.dates&&m.dates.length>0).length;
  document.getElementById("vocabCountLink").textContent=known+"語を収録";
  const due=Object.entries(state.mastery).filter(([id,m])=>m.due&&m.due<=Date.now()).length;document.getElementById("reviewCount").textContent=due?"("+due+")":"";
- const m=state.mission;document.getElementById("missionText").textContent=m.done?"達成！今日のミッション完了 🌟":"クイズに10問挑戦（"+Math.min(10,m.answered)+"/10）・正解5問（"+Math.min(5,m.correct)+"/5）";
+ const m=state.mission;document.getElementById("missionText").textContent=m.done?"達成":"回答 "+Math.min(10,m.answered)+"/10 ・ 正解 "+Math.min(5,m.correct)+"/5";
  document.getElementById("missionBar").style.width=(Math.min(1,(m.answered+m.correct)/15)*100)+"%";
 }
+function trophyMark(id){
+ const p={first:"M16 5l2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z",
+ master10:"M6 8c4-1 7 0 10 3 3-3 6-4 10-3v15c-4-1-7 0-10 3-3-3-6-4-10-3zM16 11v15",
+ master50:"M6 8c4-1 7 0 10 3 3-3 6-4 10-3v15c-4-1-7 0-10 3-3-3-6-4-10-3zM16 11v15",
+ master100:"M6 8c4-1 7 0 10 3 3-3 6-4 10-3v15c-4-1-7 0-10 3-3-3-6-4-10-3zM16 11v15",
+ master300:"M6 8c4-1 7 0 10 3 3-3 6-4 10-3v15c-4-1-7 0-10 3-3-3-6-4-10-3zM16 11v15",
+ streak3:"M7 7h18v19H7zM11 4v6m10-6v6M7 13h18M11 17h2m5 0h2m-9 4h2m5 0h2",
+ streak7:"M7 7h18v19H7zM11 4v6m10-6v6M7 13h18M16 16l1.4 2.8 3.1.5-2.2 2.1.5 3.1-2.8-1.5-2.8 1.5.5-3.1-2.2-2.1 3.1-.5z",
+ courseBoth:"M11 16a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm10 12a6 6 0 1 1 0-12 6 6 0 0 1 0 12zM15 8h4m-6 14h-4",
+ perfect:"M16 4a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm-6 12 4 4 8-9",
+ xp1000:"M16 4 27 16 16 28 5 16zM5 16h22M16 4l-4 12 4 12 4-12z",
+ review20:"M25 12a10 10 0 0 0-17-3L5 12m0-6v6h6M7 20a10 10 0 0 0 17 3l3-3m0 6v-6h-6",
+ daily10:"M7 7h18v19H7zM11 4v6m10-6v6M7 13h18M11 18l3 3 7-7",
+ secretPerfect3:"M21 5a11 11 0 1 0 6 18A10 10 0 0 1 21 5zm-8 5 .8 1.7 1.9.3-1.4 1.3.3 1.9-1.6-.9-1.7.9.3-1.9-1.4-1.3 1.9-.3"};
+ return '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="'+(p[id]||p.first)+'"/></svg>';
+}
 function renderTrophies(){
- document.getElementById("trophySummary").textContent=state.trophies.length+" / "+trophyDefs.length+" 獲得";
+ document.getElementById("trophySummary").textContent=state.trophies.length+" / "+trophyDefs.length;
  document.getElementById("trophyList").innerHTML=trophyDefs.map(t=>{
   const unlocked=state.trophies.includes(t.id),hidden=t.secret&&!unlocked;
-  const name=hidden?"？？？":t.name,icon=hidden?"🔒":t.icon;
-  const how=hidden?"条件はシークレット":t.how;
-  return '<article class="trophy-card '+(unlocked?"unlocked":"")+'"><div class="trophy-top"><span class="trophy-icon">'+icon+'</span><span class="trophy-name">'+esc(name)+'</span><span class="trophy-state">'+(unlocked?"獲得済み":"未獲得")+'</span></div><div class="trophy-how">入手方法：'+esc(how)+'</div></article>';
+  return '<article class="trophy-card '+(unlocked?"unlocked":"")+'"><div class="trophy-top"><span class="trophy-icon">'+trophyMark(t.id)+'</span><span class="trophy-name">'+esc(hidden?"？？？":t.name)+'</span><span class="trophy-state">'+(unlocked?"獲得済み":"未獲得")+'</span></div><div class="trophy-how">入手方法：'+esc(hidden?"条件はシークレット":t.how)+'</div></article>';
  }).join("");
 }
 function renderVocabulary(){
@@ -819,7 +799,7 @@ function start(review=false){
  pool=pool.sort(()=>Math.random()-.5);
  session=pool.slice(0,Math.min(10,pool.length));current=0;score=0;answered=false;
  document.getElementById("home").classList.remove("show");document.getElementById("quiz").classList.add("show");
- document.getElementById("quizMode").textContent=(course==="daily"?"☀️ 日常英語":"🛠️ ソフト英語")+" ・ "+(review?"復習":"新しい単語");
+ document.getElementById("quizMode").textContent=(course==="daily"?"日常英語":"ソフト英語")+" ・ "+(review?"復習":"新しい単語");
  showQuestion();
 }
 function showQuestion(){
@@ -833,19 +813,24 @@ function showQuestion(){
 function answer(btn,ok){
  if(answered)return;answered=true;const w=session[current];const buttons=[...document.querySelectorAll(".choice")];buttons.forEach(b=>{b.disabled=true;if(b.textContent===w.ja)b.classList.add("correct")});if(!ok)btn.classList.add("wrong");
  const fb=document.getElementById("feedback");fb.className="feedback show "+(ok?"good":"bad");
- if(ok){score++;state.xp+=10;state.correct++;fb.innerHTML="<b>正解！ +10 XP ✨</b><br><strong>"+esc(w.en)+"</strong> は「"+esc(w.ja)+"」。"}else{state.xp+=3;fb.innerHTML="<b>おしい！ +3 XP</b><br>正解は「"+esc(w.ja)+"」。また復習で会おう。"}
+ if(ok){score++;state.xp+=10;state.correct++;fb.innerHTML="<b>正解 +10 XP</b><br><strong>"+esc(w.en)+"</strong> は「"+esc(w.ja)+"」。"}else{state.xp+=3;fb.innerHTML="<b>おしい！ +3 XP</b><br>正解は「"+esc(w.ja)+"」。また復習で会おう。"}
  state.answers++;if(isReview)state.reviewAnswers++;state.coursesSeen[course]=true;
  const d=today();if(!state.daysStudied.includes(d))state.daysStudied.push(d);
  const m=state.mission;if(m.date!==d)state.mission={date:d,answered:0,correct:0,done:false};
  state.mission.answered++;if(ok)state.mission.correct++;
  let record=state.mastery[w.id]||{dates:[],due:0,updated:0};if(ok&&!record.dates.includes(d))record.dates.push(d);
  record.updated=Date.now();record.due=Date.now()+(record.dates.length>=3?7:record.dates.length===2?2:1)*86400000;state.mastery[w.id]=record;
- if(!state.mission.done&&state.mission.answered>=10&&state.mission.correct>=5){state.mission.done=true;state.xp+=25;fb.innerHTML+="<br><b>🎯 ミッション達成！ +25 XP</b>"}
+ if(!state.mission.done&&state.mission.answered>=10&&state.mission.correct>=5){state.mission.done=true;state.xp+=25;fb.innerHTML+="<br><b>ミッション達成 +25 XP</b>"}
  if(score===5&&current===4){state.xp+=20;fb.innerHTML+="<br><b>⚡ 5連続正解！ボーナス +20 XP</b>"}
  const newT=checkTrophies();save();if(newT.length)setTimeout(()=>showModal(newT[0].icon,"トロフィー獲得！",newT.map(t=>t.name+" — "+t.desc).join("<br>")),250);
  document.getElementById("nextBtn").style.display="block";document.getElementById("nextBtn").textContent=current===session.length-1?"結果を見る →":"次へ →";
 }
-function finish(){const allCorrect=score===session.length;if(allCorrect){state.perfectSessions++;state.xp+=15}const ts=checkTrophies();save();document.getElementById("quiz").classList.remove("show");document.getElementById("home").classList.add("show");showModal(allCorrect?"🏆":"✨",allCorrect?"パーフェクト！":"冒険クリア！",session.length+"問中 "+score+"問正解！"+(allCorrect?"<br><b>パーフェクトボーナス +15 XP</b>":"")+"<br>正解した単語は単語帳に追加されています。"+(ts.length?"<br><br>"+ts.map(t=>t.icon+" "+t.name).join("<br>"):""))}
+function finish(){
+ const allCorrect=score===session.length;if(allCorrect){state.perfectSessions++;state.xp+=15}
+ const ts=checkTrophies();save();document.getElementById("quiz").classList.remove("show");document.getElementById("home").classList.add("show");
+ const result=session.length+"問中 "+score+"問正解"+(allCorrect?"<br><b>全問正解 +15 XP</b>":"")+"<br>正解した単語は単語帳に追加されています。"+(ts.length?"<br><br>"+ts.map(t=>t.name).join("<br>"):"");
+ showModal("",allCorrect?"全問正解":"クイズ終了",result);
+}
 document.getElementById("startBtn").onclick=()=>start(false);document.getElementById("reviewBtn").onclick=()=>start(true);
 document.getElementById("openTrophies").onclick=()=>showView("trophyPage");
 document.getElementById("openVocabulary").onclick=()=>showView("vocabPage");
