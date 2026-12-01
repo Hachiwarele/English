@@ -926,8 +926,17 @@ function renderVocabulary(){
  .filter(x=>x.record.dates.length>0||favoriteIds.has(x.word.id))
  .sort((a,b)=>a.word.en.localeCompare(b.word.en));
  document.getElementById("vocabCount").textContent=entries.length+"語";
- document.getElementById("vocabList").innerHTML=entries.length?entries.map(({word:w,record:m})=>'<article class="vocab-card"><span class="vocab-en">'+esc(w.en)+' <span class="muted" style="font-size:10px">'+esc(posLabels[w.pos]||"")+'</span></span><button type="button" class="bookmark-button '+(favoriteIds.has(w.id)?"active":"")+'" data-favorite="'+esc(w.id)+'" aria-label="'+(favoriteIds.has(w.id)?"お気に入りから外す":"お気に入りに追加")+'">'+(favoriteIds.has(w.id)?"復習に登録済み":"あとで復習")+'</button><span class="'+(m.dates.length>=3?"mastered-tag":"muted")+'">'+(m.dates.length>=3?"習得":m.dates.length?"練習中":"未回答")+'</span><span class="vocab-ja">'+esc(w.ja)+'</span><span class="vocab-meta">'+(w.course==="daily"?"日常英語":"WEB英語")+" ・ 正解した日 "+m.dates.length+"日</span></article>').join(""):'<div class="empty-book">条件に合う単語はありません。</div>';
- document.querySelectorAll("#vocabList [data-favorite]").forEach(b=>b.onclick=()=>toggleFavorite(b.dataset.favorite));
+ const list=document.getElementById("vocabList");list.innerHTML="";
+ if(!entries.length){list.innerHTML='<div class="empty-book">条件に合う単語はありません。</div>';return}
+ entries.forEach(({word:w,record:m})=>{
+  const card=document.createElement("article");card.className="vocab-card";
+  const english=document.createElement("span");english.className="vocab-en";english.textContent=w.en+" · "+(posLabels[w.pos]||"");
+  const favorite=document.createElement("button");favorite.type="button";favorite.className="bookmark-button "+(favoriteIds.has(w.id)?"active":"");favorite.dataset.favorite=w.id;favorite.textContent=favoriteIds.has(w.id)?"復習に登録済み":"あとで復習";favorite.setAttribute("aria-label",favoriteIds.has(w.id)?"お気に入りから外す":"お気に入りに追加");favorite.onclick=()=>toggleFavorite(w.id);
+  const status=document.createElement("span");status.className=m.dates.length>=3?"mastered-tag":"muted";status.textContent=m.dates.length>=3?"習得":m.dates.length?"練習中":"未回答";
+  const meaning=document.createElement("span");meaning.className="vocab-ja";meaning.textContent=w.ja;
+  const meta=document.createElement("span");meta.className="vocab-meta";meta.textContent=(w.course==="daily"?"日常英語":"WEB英語")+" ・ 正解した日 "+m.dates.length+"日";
+  card.append(english,favorite,status,meaning,meta);list.append(card);
+ });
 }
 function toggleFavorite(id){
  const favorites=new Set(state.favorites||[]);if(favorites.has(id))favorites.delete(id);else favorites.add(id);
