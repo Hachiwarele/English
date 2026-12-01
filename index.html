@@ -64,7 +64,7 @@ footer{text-align:center;color:#8e88ad;font-size:10px;margin:22px 0}
 <div class="actions"><button class="primary" id="startBtn">▶ クイズを始める</button><button class="secondary" id="reviewBtn">🔁 復習する <span id="reviewCount"></span></button></div>
 <section class="mission"><div class="mission-head"><b>🎯 今日のミッション</b><span id="missionReward">+25 XP</span></div><div class="mission-line" id="missionText"></div><div class="mini-bar"><i id="missionBar"></i></div></section>
 <div class="section-title">トロフィー <span class="hint">学習の記録</span></div><div class="trophies" id="trophies"></div>
-<div class="section-title">最近覚えた単語</div><section class="collection" id="recentWords"></section>
+<div class="section-title">最近練習した単語</div><section class="collection" id="recentWords"></section>
 <footer>進み具合はこのブラウザに保存されます</footer>
 </main>
 <main id="quiz" class="view">
@@ -638,8 +638,8 @@ const trophyDefs=[
 {id:"master50",icon:"📚",name:"ことばハンター",desc:"50語をマスター",test:s=>mastered(s)>=50},
 {id:"master100",icon:"🏅",name:"読解の旅人",desc:"100語をマスター",test:s=>mastered(s)>=100},
 {id:"master300",icon:"👑",name:"語彙の王冠",desc:"300語をマスター",test:s=>mastered(s)>=300},
-{id:"streak3",icon:"🔥",name:"三日ぼうけん",desc:"3日連続で学習",test:s=>s.streak>=3},
-{id:"streak7",icon:"🌟",name:"一週間チャレンジ",desc:"7日連続で学習",test:s=>s.streak>=7},
+{id:"streak3",icon:"🔥",name:"三日ぼうけん",desc:"3日連続でログイン",test:s=>s.streak>=3},
+{id:"streak7",icon:"🌟",name:"一週間チャレンジ",desc:"7日連続でログイン",test:s=>s.streak>=7},
 {id:"courseBoth",icon:"🧭",name:"二つの世界",desc:"両コースで学習",test:s=>s.coursesSeen.daily&&s.coursesSeen.software},
 {id:"perfect",icon:"🎯",name:"ノーミス",desc:"1回の冒険で全問正解",test:s=>s.perfectSessions>0},
 {id:"xp1000",icon:"💎",name:"経験豊富",desc:"1000 XPを獲得",test:s=>s.xp>=1000},
@@ -661,7 +661,7 @@ function dailyLogin(){
  if(state.lastLogin===d)return;
  const prev=new Date();prev.setDate(prev.getDate()-1);const yd=prev.toLocaleDateString("sv-SE");
  state.streak=state.lastLogin===yd?state.streak+1:1;state.lastLogin=d;state.loginDays.push(d);state.loginDays=[...new Set(state.loginDays)].slice(-90);
- state.xp+=20;state.bonusDates.push(d);state.bonusDates=state.bonusDates.slice(-90);state.daysStudied=[...new Set([...state.daysStudied,d])];
+ state.xp+=20;state.bonusDates.push(d);state.bonusDates=state.bonusDates.slice(-90);
  const newT=checkTrophies();localStorage.setItem("wordquest-v1",JSON.stringify(state));renderHome();
  showModal("🎁","ログインボーナス！","今日の冒険を始めよう。<b>+20 XP</b>を受け取ったよ。<br>連続 "+state.streak+" 日目！"+(newT.length?"<br><br>"+newT.map(t=>t.icon+" "+t.name).join("<br>"):""));
 }
