@@ -33,6 +33,11 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 .bottom-nav button{display:grid;justify-items:center;gap:2px;padding:4px;border:0;background:transparent;color:#817982;font-size:10px}.bottom-nav button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.bottom-nav button.active{color:#75608f;font-weight:900}
 .cover-screen{min-height:calc(100svh - 90px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:26px 8px 40px}.cover-title{font-size:clamp(22px,6vw,30px);font-weight:900;letter-spacing:.04em;margin:0}.cover-mascot{display:block;width:min(68vw,270px);height:min(42vh,330px);object-fit:contain}.cover-login{min-width:180px;padding:13px 30px;font-size:16px;box-shadow:0 3px 0 #ad9bc9}.wrap.cover-mode header,.wrap.cover-mode .bottom-nav{display:none}.wrap.cover-mode #cover{display:flex}.wrap.cover-mode>.view:not(#cover){display:none!important}.wrap:not(.cover-mode) #cover{display:none!important}.cover-screen{transform-origin:left center;backface-visibility:hidden}.cover-screen.turning{pointer-events:none;animation:coverTurn .72s cubic-bezier(.45,.02,.25,1) forwards;box-shadow:18px 0 32px #4d405444}@keyframes coverTurn{0%{transform:perspective(1600px) rotateY(0);opacity:1}45%{transform:perspective(1600px) rotateY(-48deg);opacity:1}100%{transform:perspective(1600px) rotateY(-108deg);opacity:0}}@media(prefers-reduced-motion:reduce){.cover-screen.turning{animation-duration:.01ms}}.modal-mascot{display:none;width:120px;height:120px;object-fit:contain;margin:0 auto 8px}.modal.has-mascot .modal-mascot{display:block}@media(max-width:470px){.cover-screen{min-height:calc(100svh - 60px);padding-top:16px}.cover-mascot{width:min(65vw,250px);height:min(38vh,290px)}.modal-mascot{width:105px;height:105px}}
 .view[hidden]{display:none!important}
+.view[hidden],#trophyDetail[hidden],#trophyIndex[hidden]{display:none!important}
+.trophy-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.trophy-card{appearance:none;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;padding:10px 5px 8px;text-align:center;cursor:pointer;border:1px solid #e2ddd2;border-radius:10px;background:#fffefa;transition:transform .15s,border-color .15s}.trophy-card:hover,.trophy-card:focus-visible{transform:translateY(-2px);border-color:var(--lav);outline:none}.trophy-card .trophy-name{font-size:10px;line-height:1.3;min-height:26px;display:grid;place-items:center}.trophy-card .trophy-state{margin:0;color:var(--muted);font-size:9px}.trophy-progress{width:84%;height:4px;border-radius:99px;background:#e9e6e2;overflow:hidden}.trophy-progress i{display:block;height:100%;border-radius:inherit;background:#8cb19a}.trophy-step{font-size:9px;color:var(--muted)}
+.medal-badge{--medal:#c2c3c5;--medal-light:#ececed;display:grid;place-items:center;width:58px;height:58px;flex:none;border:3px solid var(--medal);border-radius:50%;background:radial-gradient(circle,#fffefa 0 56%,var(--medal-light) 58% 68%,#fffefa 71%);box-shadow:inset 0 0 0 1px #fff,0 1px 2px #4c414015}.medal-badge svg{width:27px;height:27px;stroke:var(--medal);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.medal-badge.large{width:142px;height:142px;border-width:6px;margin:10px auto 14px;box-shadow:inset 0 0 0 2px #fff,0 3px 10px #4c414018}.medal-badge.large svg{width:68px;height:68px;stroke-width:1.45}.tone-locked{--medal:#d5d5d4;--medal-light:#f0f0ef;filter:grayscale(1);opacity:.55}.tone-copper{--medal:#b87850;--medal-light:#f3dfd0}.tone-silver{--medal:#9ba8b1;--medal-light:#e6ebee}.tone-gold{--medal:#c9a13f;--medal-light:#f6edcf}.tone-platinum{--medal:#907bad;--medal-light:#e9e2f0}.tone-special{--medal:#7e6a9c;--medal-light:#e9e2f0}
+.trophy-detail{margin-top:4px}.trophy-detail-head{text-align:center;padding:14px 10px 8px}.trophy-detail-title h2{font-size:20px;margin:0}.trophy-detail-title p{font-size:12px;color:var(--muted);margin:5px 0}.trophy-how-card,.trophy-progress-card{display:grid;gap:6px;padding:12px;margin:8px 0;background:#fffefa;border:1px solid #e2ddd2;border-radius:9px;font-size:12px}.trophy-how-card span{color:var(--muted);line-height:1.45}.trophy-progress-card .bar{margin:3px 0 0}.tier-list{display:grid;gap:7px;margin-top:10px}.tier-row{display:flex;align-items:center;gap:9px;padding:8px;background:#fffefa;border:1px solid #e2ddd2;border-radius:9px}.tier-row .medal-badge{width:42px;height:42px;border-width:2px}.tier-row .medal-badge svg{width:20px;height:20px}.tier-row.locked{opacity:.58;background:#f5f4f2}.tier-copy{display:grid;gap:3px;min-width:0}.tier-copy b{font-size:11px}.tier-copy span{font-size:10px;color:var(--muted);line-height:1.35}.tier-state{margin-left:auto;font-size:9px;color:var(--muted);white-space:nowrap}.tier-row.unlocked .tier-state{color:#527e66;font-weight:800}
+@media(max-width:470px){.trophy-list{gap:6px}.trophy-card{padding:8px 3px}.medal-badge{width:52px;height:52px}.trophy-card .trophy-name{font-size:9px}}
 </style>
 </head>
 <body>
@@ -54,10 +59,15 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 </main>
 <main id="trophyPage" class="view" hidden>
 <button class="back pageBack">← ホームへ戻る</button>
+<div id="trophyIndex">
 <div class="section-title page-heading">トロフィー一覧 <span class="hint" id="trophySummary"></span></div>
 <div class="trophy-list" id="trophyList"></div>
-</main>
-<main id="vocabPage" class="view" hidden>
+</div>
+<section id="trophyDetail" class="trophy-detail" hidden>
+<button class="back" id="trophyDetailBack">← 一覧へ戻る</button>
+<div id="trophyDetailContent"></div>
+</section>
+</main><main id="vocabPage" class="view" hidden>
 <button class="back pageBack">← ホームへ戻る</button>
 <div class="section-title page-heading">単語帳 <span class="hint" id="vocabCount"></span></div>
 
@@ -698,20 +708,39 @@ when|conjunction|〜するとき
 const POS={noun:"名詞",verb:"動詞",adjective:"形容詞",adverb:"副詞",preposition:"前置詞",conjunction:"接続詞"};
 const data={daily:[],software:[]};
 for(const course of Object.keys(RAW)){data[course]=RAW[course].trim().split("\n").map((line,i)=>{const [en,pos,ja]=line.split("|");return{id:course+"-"+i,en,pos,ja,course}})}
+const trophyGroups=[
+{id:"login",name:"連続ログイン",icon:"streak3",ids:["streak3","streak10","streak30"]},
+{id:"mastered",name:"覚えた単語",icon:"master10",ids:["master10","master50","master100","master300"]},
+{id:"xp",name:"経験値",icon:"xp1000",ids:["xp1000","xp5000","xp10000"]},
+{id:"review",name:"復習した問題",icon:"review20",ids:["review20","review100","review300"]},
+{id:"days",name:"学習した日数",icon:"daily10",ids:["daily10","daily30","daily100"]},
+{id:"first",name:"冒険のはじまり",icon:"first",ids:["first"]},
+{id:"courses",name:"二つの世界",icon:"courseBoth",ids:["courseBoth"]},
+{id:"perfect",name:"全問正解",icon:"perfect",ids:["perfect","perfect10"]},
+{id:"secret",name:"？？？",icon:"secretPerfect3",ids:["secretPerfect3"],secret:true}
+];
 const trophyDefs=[
-{id:"first",name:"冒険のはじまり",how:"クイズに1問回答する",test:s=>s.answers>0},
-{id:"master10",name:"単語の芽",how:"10語を、それぞれ3つの日に正解する",test:s=>mastered(s)>=10},
-{id:"master50",name:"ことばハンター",how:"50語を、それぞれ3つの日に正解する",test:s=>mastered(s)>=50},
-{id:"master100",name:"読解の旅人",how:"100語を、それぞれ3つの日に正解する",test:s=>mastered(s)>=100},
-{id:"master300",name:"語彙の王冠",how:"300語を、それぞれ3つの日に正解する",test:s=>mastered(s)>=300},
-{id:"streak3",name:"三日ぼうけん",how:"3日連続でログインする",test:s=>s.streak>=3},
-{id:"streak7",name:"一週間チャレンジ",how:"7日連続でログインする",test:s=>s.streak>=7},
-{id:"courseBoth",name:"二つの世界",how:"日常英語とソフト英語の両方で問題に回答する",test:s=>s.coursesSeen.daily&&s.coursesSeen.software},
-{id:"perfect",name:"ノーミス",how:"1回のクイズで全問正解する",test:s=>s.perfectSessions>0},
-{id:"xp1000",name:"経験豊富",how:"累計1000 XPを獲得する",test:s=>s.xp>=1000},
-{id:"review20",name:"復習名人",how:"復習問題に20問回答する",test:s=>s.reviewAnswers>=20},
-{id:"daily10",name:"学習の習慣",how:"10日間、クイズに回答する",test:s=>s.daysStudied.length>=10},
-{id:"secretPerfect3",name:"三つ星の冒険者",how:"全問正解のクイズを3回達成する",secret:true,test:s=>s.perfectSessions>=3}
+{id:"streak3",group:"login",name:"連続ログイン・銅",rank:"銅",target:3,how:"3日連続でログインする",test:s=>s.streak>=3},
+{id:"streak10",group:"login",name:"連続ログイン・銀",rank:"銀",target:10,how:"10日連続でログインする",test:s=>s.streak>=10},
+{id:"streak30",group:"login",name:"連続ログイン・金",rank:"金",target:30,how:"30日連続でログインする",test:s=>s.streak>=30},
+{id:"master10",group:"mastered",name:"覚えた単語・銅",rank:"銅",target:10,how:"10語を、それぞれ3つの日に正解する",test:s=>mastered(s)>=10},
+{id:"master50",group:"mastered",name:"覚えた単語・銀",rank:"銀",target:50,how:"50語を、それぞれ3つの日に正解する",test:s=>mastered(s)>=50},
+{id:"master100",group:"mastered",name:"覚えた単語・金",rank:"金",target:100,how:"100語を、それぞれ3つの日に正解する",test:s=>mastered(s)>=100},
+{id:"master300",group:"mastered",name:"覚えた単語・プラチナ",rank:"プラチナ",target:300,how:"300語を、それぞれ3つの日に正解する",test:s=>mastered(s)>=300},
+{id:"xp1000",group:"xp",name:"経験値・銅",rank:"銅",target:1000,how:"累計1000 XPを獲得する",test:s=>s.xp>=1000},
+{id:"xp5000",group:"xp",name:"経験値・銀",rank:"銀",target:5000,how:"累計5000 XPを獲得する",test:s=>s.xp>=5000},
+{id:"xp10000",group:"xp",name:"経験値・金",rank:"金",target:10000,how:"累計10000 XPを獲得する",test:s=>s.xp>=10000},
+{id:"review20",group:"review",name:"復習・銅",rank:"銅",target:20,how:"復習問題に20問回答する",test:s=>s.reviewAnswers>=20},
+{id:"review100",group:"review",name:"復習・銀",rank:"銀",target:100,how:"復習問題に100問回答する",test:s=>s.reviewAnswers>=100},
+{id:"review300",group:"review",name:"復習・金",rank:"金",target:300,how:"復習問題に300問回答する",test:s=>s.reviewAnswers>=300},
+{id:"daily10",group:"days",name:"学習日数・銅",rank:"銅",target:10,how:"10日間、クイズに回答する",test:s=>s.daysStudied.length>=10},
+{id:"daily30",group:"days",name:"学習日数・銀",rank:"銀",target:30,how:"30日間、クイズに回答する",test:s=>s.daysStudied.length>=30},
+{id:"daily100",group:"days",name:"学習日数・金",rank:"金",target:100,how:"100日間、クイズに回答する",test:s=>s.daysStudied.length>=100},
+{id:"first",group:"first",name:"冒険のはじまり",rank:"記念",target:1,how:"クイズに1問回答する",test:s=>s.answers>0},
+{id:"courseBoth",group:"courses",name:"二つの世界",rank:"記念",target:1,how:"日常英語とソフト英語の両方で問題に回答する",test:s=>s.coursesSeen.daily&&s.coursesSeen.software},
+{id:"perfect",group:"perfect",name:"全問正解・銅",rank:"銅",target:1,how:"1回のクイズで全問正解する",test:s=>s.perfectSessions>=1},
+{id:"perfect10",group:"perfect",name:"全問正解・銀",rank:"銀",target:10,how:"全問正解のクイズを10回達成する",test:s=>s.perfectSessions>=10},
+{id:"secretPerfect3",group:"secret",name:"三つ星の冒険者",rank:"シークレット",target:3,how:"全問正解のクイズを3回達成する",secret:true,test:s=>s.perfectSessions>=3}
 ];
 function today(){return new Date().toLocaleDateString("sv-SE")}
 function fresh(){return{xp:0,streak:0,lastLogin:"",loginDays:[],daysStudied:[],answers:0,correct:0,reviewAnswers:0,perfectSessions:0,mastery:{},lastSeen:{},trophies:[],coursesSeen:{daily:false,software:false},mission:{date:"",answered:0,correct:0,done:false},bonusDates:[]}}
@@ -761,12 +790,42 @@ function trophyMark(id){
  secretPerfect3:"M21 5a11 11 0 1 0 6 18A10 10 0 0 1 21 5zm-8 5 .8 1.7 1.9.3-1.4 1.3.3 1.9-1.6-.9-1.7.9.3-1.9-1.4-1.3 1.9-.3"};
  return '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="'+(p[id]||p.first)+'"/></svg>';
 }
+function groupProgress(id){
+ if(id==="login")return state.streak;
+ if(id==="mastered")return mastered(state);
+ if(id==="xp")return state.xp;
+ if(id==="review")return state.reviewAnswers;
+ if(id==="days")return state.daysStudied.length;
+ if(id==="first")return state.answers;
+ if(id==="courses")return state.coursesSeen.daily&&state.coursesSeen.software?1:0;
+ if(id==="perfect"||id==="secret")return state.perfectSessions;
+ return 0;
+}
+function trophyTone(rank){return rank==="銅"?"copper":rank==="銀"?"silver":rank==="金"?"gold":rank==="プラチナ"?"platinum":rank==="記念"?"special":"locked"}
+function medalMark(icon,tone,large=false){return '<span class="medal-badge tone-'+tone+(large?" large":"")+'">'+trophyMark(icon)+'</span>'}
 function renderTrophies(){
- document.getElementById("trophySummary").textContent=state.trophies.length+" / "+trophyDefs.length;
- document.getElementById("trophyList").innerHTML=trophyDefs.map(t=>{
-  const unlocked=state.trophies.includes(t.id),hidden=t.secret&&!unlocked;
-  return '<article class="trophy-card '+(unlocked?"unlocked":"")+'"><div class="trophy-top"><span class="trophy-icon">'+trophyMark(t.id)+'</span><span class="trophy-name">'+esc(hidden?"？？？":t.name)+'</span><span class="trophy-state">'+(unlocked?"獲得済み":"未獲得")+'</span></div><div class="trophy-how">入手方法：'+esc(hidden?"条件はシークレット":t.how)+'</div></article>';
+ const total=trophyDefs.length,earned=trophyDefs.filter(t=>state.trophies.includes(t.id)).length;
+ document.getElementById("trophySummary").textContent=earned+" / "+total+" 段階";
+ document.getElementById("trophyIndex").hidden=false;document.getElementById("trophyDetail").hidden=true;
+ document.getElementById("trophyList").innerHTML=trophyGroups.map(g=>{
+  const tiers=g.ids.map(id=>trophyDefs.find(t=>t.id===id)).filter(Boolean),won=tiers.filter(t=>state.trophies.includes(t.id)),current=won[won.length-1],next=tiers.find(t=>!state.trophies.includes(t.id));
+  const hidden=g.secret&&!won.length,name=hidden?"？？？":g.name;
+  const tone=current?trophyTone(current.rank):"locked",progress=next?Math.min(100,Math.round(groupProgress(g.id)/next.target*100)):100;
+  const label=current?(next?current.rank+"獲得":"コンプリート"):(hidden?"シークレット":"次："+tiers[0].rank);
+  return '<button type="button" class="trophy-card '+(current?"unlocked":"locked")+'" data-trophy="'+g.id+'">'+medalMark(g.icon,tone)+'<span class="trophy-name">'+esc(name)+'</span><span class="trophy-state">'+esc(label)+'</span><span class="trophy-progress"><i style="width:'+progress+'%"></i></span><span class="trophy-step">'+won.length+' / '+tiers.length+'</span></button>';
  }).join("");
+ document.querySelectorAll("[data-trophy]").forEach(button=>button.onclick=()=>openTrophyDetail(button.dataset.trophy));
+}
+function openTrophyDetail(id){
+ const g=trophyGroups.find(x=>x.id===id);if(!g)return;
+ const tiers=g.ids.map(x=>trophyDefs.find(t=>t.id===x)).filter(Boolean),won=tiers.filter(t=>state.trophies.includes(t.id)),current=won[won.length-1],next=tiers.find(t=>!state.trophies.includes(t.id));
+ const hidden=g.secret&&!won.length,name=hidden?"？？？":g.name,tone=current?trophyTone(current.rank):"locked";
+ const value=groupProgress(g.id),progress=next?Math.min(100,Math.round(value/next.target*100)):100;
+ document.getElementById("trophyIndex").hidden=true;document.getElementById("trophyDetail").hidden=false;
+ document.getElementById("trophyDetailContent").innerHTML='<div class="trophy-detail-head">'+medalMark(g.icon,tone,true)+'<div class="trophy-detail-title"><h2>'+esc(name)+'</h2><p>'+(current?esc(current.rank)+"ランク獲得":(hidden?"条件はシークレット":"まだ獲得していません"))+'</p></div></div>'+
+ (hidden?'<div class="trophy-how-card">入手方法：条件はシークレット</div>':'<div class="trophy-how-card"><b>入手方法</b><span>'+esc(next?next.how:tiers[tiers.length-1].how)+'</span></div>')+
+ '<div class="trophy-progress-card"><div class="row"><b>進み具合</b><span>'+value.toLocaleString()+(next?" / "+next.target.toLocaleString():" / 達成")+'</span></div><div class="bar"><i style="width:'+progress+'%"></i></div></div>'+
+ '<div class="tier-list">'+tiers.map(t=>{const unlocked=state.trophies.includes(t.id),isSecret=t.secret&&!unlocked;return '<div class="tier-row '+(unlocked?"unlocked":"locked")+'">'+medalMark(g.icon,unlocked?trophyTone(t.rank):"locked")+'<div class="tier-copy"><b>'+(isSecret?"？？？":esc(t.rank==="記念"?t.name:t.rank+"ランク"))+'</b><span>'+(isSecret?"条件はシークレット":esc(t.how))+'</span></div><span class="tier-state">'+(unlocked?"達成":"未達成")+'</span></div>'}).join("")+'</div>';
 }
 function renderVocabulary(){
  const search=document.getElementById("wordSearch").value.trim().toLowerCase();
@@ -833,6 +892,7 @@ function finish(){
 document.getElementById("loginBtn").onclick=()=>{const cover=document.getElementById("cover");if(cover.classList.contains("turning"))return;let done=false;const finish=()=>{if(done)return;done=true;cover.classList.remove("turning");showView("home");window.scrollTo(0,0);dailyLogin()};cover.addEventListener("animationend",finish,{once:true});cover.classList.add("turning");setTimeout(finish,850)};
 document.getElementById("startBtn").onclick=()=>start(false);document.getElementById("reviewBtn").onclick=()=>start(true);
 document.querySelectorAll(".pageBack").forEach(button=>button.onclick=()=>showView("home"));
+document.getElementById("trophyDetailBack").onclick=()=>{document.getElementById("trophyDetail").hidden=true;document.getElementById("trophyIndex").hidden=false};
 document.querySelectorAll(".bottom-nav button").forEach(button=>button.onclick=()=>showView(button.dataset.view));
 ["wordSearch","bookCourse","bookPos"].forEach(id=>document.getElementById(id).addEventListener(id==="wordSearch"?"input":"change",renderVocabulary));
 document.getElementById("backBtn").onclick=()=>showView("home");
