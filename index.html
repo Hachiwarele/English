@@ -32,13 +32,14 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 .bottom-nav{position:sticky;bottom:0;z-index:3;display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0 0;padding:7px 4px max(7px,env(safe-area-inset-bottom));background:#fffdf8eF;border-top:1px solid #d6cfe1;backdrop-filter:blur(8px)}
 .bottom-nav button{display:grid;justify-items:center;gap:2px;padding:4px;border:0;background:transparent;color:#817982;font-size:10px}.bottom-nav button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.bottom-nav button.active{color:#75608f;font-weight:900}
 .cover-screen{min-height:calc(100svh - 90px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:26px 8px 40px}.cover-title{font-size:clamp(22px,6vw,30px);font-weight:900;letter-spacing:.04em;margin:0}.cover-mascot{display:block;width:min(68vw,270px);height:min(42vh,330px);object-fit:contain}.cover-login{min-width:180px;padding:13px 30px;font-size:16px;box-shadow:0 3px 0 #ad9bc9}.wrap.cover-mode header,.wrap.cover-mode .bottom-nav{display:none}.wrap.cover-mode #cover{display:flex}.wrap.cover-mode>.view:not(#cover){display:none!important}.wrap:not(.cover-mode) #cover{display:none!important}.cover-screen{transform-origin:left center;backface-visibility:hidden}.cover-screen.turning{pointer-events:none;animation:coverTurn .72s cubic-bezier(.45,.02,.25,1) forwards;box-shadow:18px 0 32px #4d405444}@keyframes coverTurn{0%{transform:perspective(1600px) rotateY(0);opacity:1}45%{transform:perspective(1600px) rotateY(-48deg);opacity:1}100%{transform:perspective(1600px) rotateY(-108deg);opacity:0}}@media(prefers-reduced-motion:reduce){.cover-screen.turning{animation-duration:.01ms}}.modal-mascot{display:none;width:120px;height:120px;object-fit:contain;margin:0 auto 8px}.modal.has-mascot .modal-mascot{display:block}@media(max-width:470px){.cover-screen{min-height:calc(100svh - 60px);padding-top:16px}.cover-mascot{width:min(65vw,250px);height:min(38vh,290px)}.modal-mascot{width:105px;height:105px}}
+.view[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div class="wrap cover-mode">
 <main id="cover" class="view show cover-screen"><h1 class="cover-title">メモルの単語ノート</h1><img class="cover-mascot" src="assets/memoru.png?v=3" alt="メモル"><button class="primary cover-login" id="loginBtn">ログイン</button></main>
 <header><div class="brand"><img class="mascot" src="assets/memoru.png?v=3" alt="メモル"><div><h1>メモルの単語ノート</h1></div></div><div id="streak" class="streak">連続 <span>0</span> 日</div></header>
-<main id="home" class="view">
+<main id="home" class="view" hidden>
 <section class="hero"><div class="row"><div class="level" id="level">Lv. 1 はじめの冒険</div><div class="xp" id="xptext">0 XP</div></div><div class="bar"><i id="xpbar"></i></div><div class="herofoot"><span>次のレベルまで</span><span id="nextxp">100 XP</span></div></section>
 <div class="stats"><div class="stat"><b id="mastered">0</b><small>覚えた単語</small></div><div class="stat"><b id="totalxp">0</b><small>経験値</small></div><div class="stat"><b id="trophycount">0</b><small>トロフィー</small></div></div>
 <div class="section-title">学習コース <span class="hint" id="dateLabel"></span></div>
@@ -51,12 +52,12 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 <div class="actions"><button class="primary" id="startBtn">クイズ開始</button><button class="secondary" id="reviewBtn">復習する <span id="reviewCount"></span></button></div>
 <section class="mission"><div class="mission-head"><b>今日のミッション</b><span id="missionReward">+25 XP</span></div><div class="mission-line" id="missionText"></div><div class="mini-bar"><i id="missionBar"></i></div></section>
 </main>
-<main id="trophyPage" class="view">
+<main id="trophyPage" class="view" hidden>
 <button class="back pageBack">← ホームへ戻る</button>
 <div class="section-title page-heading">トロフィー一覧 <span class="hint" id="trophySummary"></span></div>
 <div class="trophy-list" id="trophyList"></div>
 </main>
-<main id="vocabPage" class="view">
+<main id="vocabPage" class="view" hidden>
 <button class="back pageBack">← ホームへ戻る</button>
 <div class="section-title page-heading">単語帳 <span class="hint" id="vocabCount"></span></div>
 
@@ -67,7 +68,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 </div>
 <div class="vocab-list" id="vocabList"></div>
 </main>
-<main id="quiz" class="view">
+<main id="quiz" class="view" hidden>
 <button class="back" id="backBtn">← ホームへ戻る</button>
 <div class="quiz-top"><span id="quizMode"></span><span id="questionNo"></span></div>
 <div class="bar"><i id="quizBar"></i></div>
@@ -777,7 +778,7 @@ function renderVocabulary(){
  document.getElementById("vocabList").innerHTML=entries.length?entries.map(({word:w,record:m})=>'<article class="vocab-card"><span class="vocab-en">'+esc(w.en)+' <span class="muted" style="font-size:10px">'+esc(posLabels[w.pos]||"")+'</span></span><span class="'+(m.dates.length>=3?"mastered-tag":"muted")+'">'+(m.dates.length>=3?"習得":"練習中")+'</span><span class="vocab-ja">'+esc(w.ja)+'</span><span class="vocab-meta">'+(w.course==="daily"?"日常英語":"ソフト英語")+" ・ 正解した日 "+m.dates.length+"日</span></article>").join(""):'<div class="empty-book">条件に合う単語はありません。クイズで正解すると、ここに登録されます。</div>';
 }
 function showView(id){
- document.querySelectorAll(".view").forEach(view=>view.classList.toggle("show",view.id===id));
+ document.querySelectorAll(".view").forEach(view=>{const active=view.id===id;view.hidden=!active;view.classList.toggle("show",active)});
  document.querySelector(".wrap").classList.toggle("cover-mode",id==="cover");
  const activeView=id==="quiz"?"home":id;
  document.querySelectorAll(".bottom-nav button").forEach(button=>button.classList.toggle("active",button.dataset.view===activeView));
