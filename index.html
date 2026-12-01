@@ -48,8 +48,10 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 <div class="filters" id="posFilters"></div>
 <div class="actions"><button class="primary" id="startBtn">クイズ開始</button><button class="secondary" id="reviewBtn">復習する <span id="reviewCount"></span></button></div>
 <section class="mission"><div class="mission-head"><b>今日のミッション</b><span id="missionReward">+25 XP</span></div><div class="mission-line" id="missionText"></div><div class="mini-bar"><i id="missionBar"></i></div></section>
-
-
+</main>
+<main id="trophyPage" class="view">
+<button class="back pageBack">← ホームへ戻る</button>
+<div class="section-title page-heading">トロフィー一覧 <span class="hint" id="trophySummary"></span></div>
 <div class="trophy-list" id="trophyList"></div>
 </main>
 <main id="vocabPage" class="view">
@@ -737,9 +739,6 @@ function renderHome(){
  document.getElementById("xpbar").style.width=(state.xp%100)+"%";document.getElementById("nextxp").textContent=100-(state.xp%100)+" XP";
  document.getElementById("mastered").textContent=mastered(state);document.getElementById("totalxp").textContent=state.xp;document.getElementById("trophycount").textContent=state.trophies.length;
  document.getElementById("dailyCount").textContent=data.daily.length+"語";document.getElementById("softwareCount").textContent=data.software.length+"語";
- document.getElementById("trophyProgressLink").textContent=state.trophies.length+" / "+trophyDefs.length+" 獲得";
- const known=Object.values(state.mastery).filter(m=>m.dates&&m.dates.length>0).length;
- document.getElementById("vocabCountLink").textContent=known+"語を収録";
  const due=Object.entries(state.mastery).filter(([id,m])=>m.due&&m.due<=Date.now()).length;document.getElementById("reviewCount").textContent=due?"("+due+")":"";
  const m=state.mission;document.getElementById("missionText").textContent=m.done?"達成":"回答 "+Math.min(10,m.answered)+"/10 ・ 正解 "+Math.min(5,m.correct)+"/5";
  document.getElementById("missionBar").style.width=(Math.min(1,(m.answered+m.correct)/15)*100)+"%";
@@ -829,8 +828,6 @@ function finish(){
  showModal("",allCorrect?"全問正解":"クイズ終了",result);
 }
 document.getElementById("startBtn").onclick=()=>start(false);document.getElementById("reviewBtn").onclick=()=>start(true);
-document.getElementById("openTrophies").onclick=()=>showView("trophyPage");
-document.getElementById("openVocabulary").onclick=()=>showView("vocabPage");
 document.querySelectorAll(".pageBack").forEach(button=>button.onclick=()=>showView("home"));
 document.querySelectorAll(".bottom-nav button").forEach(button=>button.onclick=()=>showView(button.dataset.view));
 ["wordSearch","bookCourse","bookPos"].forEach(id=>document.getElementById(id).addEventListener(id==="wordSearch"?"input":"change",renderVocabulary));
