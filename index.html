@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17152d">
+<title>Word Quest — 英単語アドベンチャー</title>
+<style>
+:root{--bg:#17152d;--card:#24213f;--card2:#2c2850;--ink:#f7f5ff;--muted:#b7b2d1;--gold:#ffd76b;--pink:#ff8fb1;--mint:#80e6c0;--blue:#9bbdff;--line:#ffffff19;--shadow:0 18px 50px #09081770}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#3c3269 0,transparent 55%),var(--bg);color:var(--ink);font-family:ui-rounded,"Hiragino Maru Gothic ProN",system-ui,-apple-system,sans-serif;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer} .wrap{max-width:850px;margin:auto;padding:18px 16px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 18px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#ffdc83,#ff9fbd);display:grid;place-items:center;font-size:25px;box-shadow:0 8px 20px #ffb7653c}
+h1{font-size:19px;margin:0;letter-spacing:.3px}.subtitle{font-size:11px;color:var(--muted);margin-top:2px}
+.streak{padding:9px 12px;border:1px solid var(--line);background:#ffffff0b;border-radius:16px;font-weight:800;white-space:nowrap}.streak span{color:var(--gold)}
+.hero{border:1px solid #ffffff20;background:linear-gradient(130deg,#393164,#292346 70%);border-radius:25px;padding:19px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"✦";position:absolute;right:20px;top:-9px;font-size:96px;color:#ffffff0c}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.level{font-size:13px;font-weight:800;color:var(--gold)}.xp{font-size:12px;color:var(--muted)}
+.bar{height:10px;border-radius:99px;background:#17152d9c;margin:10px 0 4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb86b,#ffe17c);border-radius:inherit;transition:width .4s}
+.herofoot{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:13px 0}
+.stat{background:#ffffff0b;border:1px solid var(--line);border-radius:17px;padding:12px;text-align:center}.stat b{display:block;font-size:20px}.stat small{font-size:11px;color:var(--muted)}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:19px 2px 10px;font-size:15px;font-weight:900}.hint{font-weight:500;color:var(--muted);font-size:11px}
+.courses{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.course{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:15px;text-align:left;transition:.18s;box-shadow:0 8px 22px #08071733}
+.course:hover,.course.active{transform:translateY(-2px);border-color:#ffd76b9c;background:linear-gradient(145deg,#373153,#272341)}
+.course .emoji{font-size:25px}.course b{display:block;margin:8px 0 3px}.course small{color:var(--muted);font-size:11px;line-height:1.5}.course .count{float:right;color:var(--gold);font-size:11px}
+.filters{display:flex;gap:7px;overflow:auto;padding:2px 0 8px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;background:#ffffff0b;border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:12px;color:var(--muted)}
+.chip.active{background:#ffd76b;color:#29213b;border-color:#ffd76b;font-weight:900}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:11px 0 6px}
+.primary,.secondary{border:0;border-radius:16px;padding:13px 12px;font-weight:900}.primary{background:linear-gradient(100deg,#ffd76b,#ffb774);color:#29213b;box-shadow:0 8px 20px #ffb76524}.secondary{background:#ffffff0d;border:1px solid var(--line)}
+.mission,.collection{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin-top:10px}
+.mission-head{display:flex;justify-content:space-between;align-items:center}.mission-head b{font-size:13px}.mission-head span{font-size:11px;color:var(--gold)}
+.mission-line{font-size:12px;color:var(--muted);margin-top:8px}.mini-bar{height:6px;border-radius:99px;background:#16142a;margin-top:8px;overflow:hidden}.mini-bar i{display:block;height:100%;background:var(--mint);border-radius:99px;transition:width .3s}
+.trophies{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.trophy{background:#ffffff08;border:1px solid var(--line);border-radius:15px;padding:10px 6px;text-align:center;opacity:.42;filter:grayscale(1)}.trophy.won{opacity:1;filter:none;border-color:#ffd76b57;background:#ffd76b0e}.trophy .ico{font-size:22px}.trophy small{display:block;font-size:10px;color:var(--muted);margin-top:4px}
+footer{text-align:center;color:#8e88ad;font-size:10px;margin:22px 0}
+.view{display:none}.view.show{display:block}
+.back{border:0;background:transparent;color:var(--muted);padding:6px 0 13px;font-size:13px}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;margin-bottom:12px}
+.question-card{background:linear-gradient(150deg,#302b53,#24213f);border:1px solid var(--line);border-radius:25px;padding:23px 18px;text-align:center;min-height:185px;display:grid;align-content:center;box-shadow:var(--shadow)}
+.pos-label{font-size:11px;color:var(--gold);font-weight:900;letter-spacing:1px}.word{font-size:clamp(34px,9vw,52px);font-weight:950;margin:9px 0 3px;overflow-wrap:anywhere}.word-sub{color:var(--muted);font-size:12px}
+.choices{display:grid;gap:9px;margin:15px 0}.choice{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;font-size:15px;font-weight:750;transition:.15s}.choice:hover{border-color:var(--blue);background:#302b53}.choice.selected{border-color:var(--gold);background:#ffd76b18}.choice.correct{border-color:var(--mint);background:#80e6c017}.choice.wrong{border-color:var(--pink);background:#ff8fb11a}.choice:disabled{cursor:default}
+.feedback{display:none;border-radius:16px;padding:13px 14px;font-size:13px;line-height:1.65;margin:6px 0 12px}.feedback.show{display:block}.feedback.good{background:#80e6c014;border:1px solid #80e6c05c}.feedback.bad{background:#ff8fb112;border:1px solid #ff8fb15c}.feedback b{font-size:15px}
+.quiz-actions{display:grid;grid-template-columns:1fr;gap:9px}.muted{color:var(--muted)}.empty{text-align:center;padding:27px;color:var(--muted)}
+.modal-bg{position:fixed;inset:0;background:#080716bb;display:none;place-items:center;padding:20px;z-index:5}.modal-bg.show{display:grid}.modal{max-width:360px;width:100%;background:linear-gradient(145deg,#393260,#24213f);border:1px solid #ffffff30;border-radius:25px;padding:24px;text-align:center;box-shadow:var(--shadow);animation:pop .25s ease}.modal .big{font-size:54px}.modal h2{margin:8px 0}.modal p{color:var(--muted);font-size:13px;line-height:1.6}.modal button{width:100%;margin-top:9px}
+@keyframes pop{from{transform:scale(.88);opacity:0}to{transform:scale(1);opacity:1}}
+@media(min-width:650px){.wrap{padding:28px 22px 50px}.hero{padding:22px 25px}.choices{grid-template-columns:1fr 1fr}.trophies{grid-template-columns:repeat(6,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand"><div class="logo">🧭</div><div><h1>Word Quest</h1><div class="subtitle">英単語を集めて、読める世界を広げよう</div></div></div><div id="streak" class="streak">🔥 <span>0</span>日</div></header>
+<main id="home" class="view show">
+<section class="hero"><div class="row"><div class="level" id="level">Lv. 1 はじめの冒険</div><div class="xp" id="xptext">0 XP</div></div><div class="bar"><i id="xpbar"></i></div><div class="herofoot"><span>次のレベルまで</span><span id="nextxp">100 XP</span></div></section>
+<div class="stats"><div class="stat"><b id="mastered">0</b><small>覚えた単語</small></div><div class="stat"><b id="totalxp">0</b><small>経験値</small></div><div class="stat"><b id="trophycount">0</b><small>トロフィー</small></div></div>
+<div class="section-title">今日の冒険 <span class="hint" id="dateLabel"></span></div>
+<div class="courses">
+<button class="course active" data-course="daily"><span class="count" id="dailyCount"></span><span class="emoji">☀️</span><b>日常英語</b><small>毎日の会話や文章で出会う単語</small></button>
+<button class="course" data-course="software"><span class="count" id="softwareCount"></span><span class="emoji">🛠️</span><b>ソフト英語</b><small>画面の操作、ファイル、コード、3Dなど</small></button>
+</div>
+<div class="section-title">品詞を選ぶ <span class="hint">迷ったら「全部」</span></div>
+<div class="filters" id="posFilters"></div>
+<div class="actions"><button class="primary" id="startBtn">▶ クイズを始める</button><button class="secondary" id="reviewBtn">🔁 復習する <span id="reviewCount"></span></button></div>
+<section class="mission"><div class="mission-head"><b>🎯 今日のミッション</b><span id="missionReward">+25 XP</span></div><div class="mission-line" id="missionText"></div><div class="mini-bar"><i id="missionBar"></i></div></section>
+<div class="section-title">トロフィー <span class="hint">学習の記録</span></div><div class="trophies" id="trophies"></div>
+<div class="section-title">最近覚えた単語</div><section class="collection" id="recentWords"></section>
+<footer>進み具合はこのブラウザに保存されます</footer>
+</main>
+<main id="quiz" class="view">
+<button class="back" id="backBtn">← ホームへ戻る</button>
+<div class="quiz-top"><span id="quizMode"></span><span id="questionNo"></span></div>
+<div class="bar"><i id="quizBar"></i></div>
+<section class="question-card"><div class="pos-label" id="qPos"></div><div class="word" id="qWord"></div><div class="word-sub">日本語の意味を選んでね</div></section>
+<div class="choices" id="choices"></div>
+<div class="feedback" id="feedback"></div>
+<div class="quiz-actions"><button id="nextBtn" class="primary" style="display:none">次の単語へ →</button></div>
+</main>
+</div>
+<div class="modal-bg" id="modal"><section class="modal"><div class="big" id="modalIcon">🎁</div><h2 id="modalTitle"></h2><p id="modalBody"></p><button class="primary" id="modalClose">冒険を続ける</button></section></div>
+<script>
+const RAW={
+daily:\`ability|noun|能力
+accident|noun|事故
+afternoon|noun|午後
+age|noun|年齢
+air|noun|空気
+answer|noun|答え
+area|noun|地域
+arm|noun|腕
+art|noun|芸術
+baby|noun|赤ちゃん
+back|noun|背中
+bag|noun|かばん
+bank|noun|銀行
+beach|noun|浜辺
+bed|noun|ベッド
+beginning|noun|始まり
+bike|noun|自転車
+bird|noun|鳥
+birthday|noun|誕生日
+body|noun|体
+book|noun|本
+bottle|noun|びん
+box|noun|箱
+boy|noun|男の子
+bread|noun|パン
+breakfast|noun|朝食
+brother|noun|兄弟
+building|noun|建物
+bus|noun|バス
+business|noun|仕事
+cake|noun|ケーキ
+call|noun|電話
+camera|noun|カメラ
+car|noun|車
+card|noun|カード
+career|noun|職業
+cat|noun|猫
+chance|noun|機会
+change|noun|変化
+child|noun|子ども
+choice|noun|選択
+city|noun|都市
+class|noun|授業
+clock|noun|時計
+clothes|noun|服
+coffee|noun|コーヒー
+color|noun|色
+computer|noun|コンピューター
+conversation|noun|会話
+country|noun|国
+customer|noun|客
+day|noun|日
+decision|noun|決定
+desk|noun|机
+detail|noun|詳細
+dinner|noun|夕食
+direction|noun|方向
+doctor|noun|医者
+dog|noun|犬
+door|noun|ドア
+dream|noun|夢
+drink|noun|飲み物
+driver|noun|運転手
+earth|noun|地球
+education|noun|教育
+egg|noun|卵
+energy|noun|エネルギー
+evening|noun|夕方
+example|noun|例
+exercise|noun|運動
+experience|noun|経験
+eye|noun|目
+face|noun|顔
+fact|noun|事実
+family|noun|家族
+father|noun|父親
+feeling|noun|気持ち
+film|noun|映画
+fire|noun|火
+fish|noun|魚
+floor|noun|床
+flower|noun|花
+food|noun|食べ物
+foot|noun|足
+friend|noun|友達
+fruit|noun|果物
+game|noun|ゲーム
+garden|noun|庭
+gift|noun|贈り物
+girl|noun|女の子
+goal|noun|目標
+group|noun|集団
+hand|noun|手
+health|noun|健康
+history|noun|歴史
+home|noun|家
+hour|noun|時間
+idea|noun|考え
+information|noun|情報
+job|noun|仕事
+journey|noun|旅
+key|noun|鍵
+language|noun|言語
+lesson|noun|授業
+life|noun|人生
+line|noun|線
+list|noun|一覧
+love|noun|愛
+lunch|noun|昼食
+man|noun|男性
+map|noun|地図
+market|noun|市場
+meal|noun|食事
+member|noun|メンバー
+memory|noun|記憶
+message|noun|メッセージ
+milk|noun|牛乳
+minute|noun|分
+money|noun|お金
+month|noun|月
+morning|noun|朝
+mother|noun|母親
+mountain|noun|山
+name|noun|名前
+nature|noun|自然
+news|noun|ニュース
+night|noun|夜
+number|noun|数
+office|noun|事務所
+page|noun|ページ
+paper|noun|紙
+parent|noun|親
+party|noun|パーティー
+people|noun|人々
+person|noun|人
+place|noun|場所
+plan|noun|計画
+plant|noun|植物
+point|noun|点
+problem|noun|問題
+question|noun|質問
+reason|noun|理由
+room|noun|部屋
+school|noun|学校
+season|noun|季節
+sentence|noun|文
+shop|noun|店
+sister|noun|姉妹
+sleep|noun|睡眠
+smile|noun|笑顔
+snow|noun|雪
+song|noun|歌
+sound|noun|音
+sport|noun|スポーツ
+story|noun|物語
+student|noun|学生
+subject|noun|科目
+table|noun|テーブル
+teacher|noun|先生
+team|noun|チーム
+time|noun|時間
+town|noun|町
+train|noun|電車
+travel|noun|旅行
+tree|noun|木
+trip|noun|旅行
+university|noun|大学
+vacation|noun|休暇
+vegetable|noun|野菜
+voice|noun|声
+water|noun|水
+week|noun|週
+window|noun|窓
+woman|noun|女性
+word|noun|単語
+work|noun|仕事
+world|noun|世界
+year|noun|年
+accept|verb|受け入れる
+add|verb|加える
+answer|verb|答える
+arrive|verb|到着する
+ask|verb|尋ねる
+begin|verb|始める
+believe|verb|信じる
+bring|verb|持ってくる
+build|verb|建てる
+buy|verb|買う
+call|verb|呼ぶ
+carry|verb|運ぶ
+change|verb|変える
+choose|verb|選ぶ
+clean|verb|掃除する
+close|verb|閉める
+come|verb|来る
+cook|verb|料理する
+create|verb|作る
+decide|verb|決める
+describe|verb|説明する
+do|verb|する
+drink|verb|飲む
+drive|verb|運転する
+eat|verb|食べる
+enjoy|verb|楽しむ
+explain|verb|説明する
+find|verb|見つける
+finish|verb|終える
+follow|verb|従う
+get|verb|得る
+give|verb|与える
+go|verb|行く
+help|verb|助ける
+know|verb|知っている
+learn|verb|学ぶ
+leave|verb|去る
+like|verb|好む
+listen|verb|聞く
+live|verb|住む
+look|verb|見る
+make|verb|作る
+meet|verb|会う
+move|verb|動く
+need|verb|必要とする
+open|verb|開ける
+play|verb|遊ぶ
+read|verb|読む
+remember|verb|覚えている
+run|verb|走る
+say|verb|言う
+see|verb|見る
+show|verb|見せる
+start|verb|始める
+stay|verb|滞在する
+study|verb|勉強する
+take|verb|取る
+talk|verb|話す
+teach|verb|教える
+tell|verb|伝える
+think|verb|考える
+try|verb|試す
+understand|verb|理解する
+use|verb|使う
+wait|verb|待つ
+walk|verb|歩く
+want|verb|欲しい
+watch|verb|見る
+work|verb|働く
+write|verb|書く
+\`,
+software:\`account|noun|アカウント
+action|noun|操作
+address|noun|アドレス
+alert|noun|警告
+animation|noun|アニメーション
+app|noun|アプリ
+application|noun|アプリケーション
+archive|noun|アーカイブ
+asset|noun|素材
+audio|noun|音声
+background|noun|背景
+backup|noun|バックアップ
+badge|noun|バッジ
+bar|noun|バー
+branch|noun|ブランチ
+browser|noun|ブラウザー
+build|noun|ビルド
+button|noun|ボタン
+cache|noun|キャッシュ
+camera|noun|カメラ
+canvas|noun|キャンバス
+category|noun|カテゴリー
+checkbox|noun|チェックボックス
+class|noun|クラス
+cloud|noun|クラウド
+code|noun|コード
+color|noun|色
+command|noun|コマンド
+commit|noun|コミット
+component|noun|コンポーネント
+configuration|noun|設定
+connection|noun|接続
+console|noun|コンソール
+container|noun|コンテナ
+content|noun|内容
+control|noun|コントロール
+copy|noun|コピー
+cursor|noun|カーソル
+data|noun|データ
+database|noun|データベース
+debug|noun|デバッグ
+default|noun|初期設定
+design|noun|デザイン
+device|noun|端末
+directory|noun|ディレクトリ
+display|noun|表示
+document|noun|ドキュメント
+download|noun|ダウンロード
+drag|noun|ドラッグ
+editor|noun|エディター
+effect|noun|効果
+element|noun|要素
+error|noun|エラー
+event|noun|イベント
+export|noun|書き出し
+extension|noun|拡張機能
+feature|noun|機能
+file|noun|ファイル
+filter|noun|フィルター
+folder|noun|フォルダー
+font|noun|フォント
+frame|noun|フレーム
+function|noun|関数
+game|noun|ゲーム
+group|noun|グループ
+header|noun|ヘッダー
+history|noun|履歴
+icon|noun|アイコン
+image|noun|画像
+import|noun|読み込み
+index|noun|インデックス
+input|noun|入力
+interface|noun|インターフェース
+issue|noun|課題
+item|noun|項目
+key|noun|キー
+keyboard|noun|キーボード
+label|noun|ラベル
+layer|noun|レイヤー
+layout|noun|レイアウト
+library|noun|ライブラリ
+link|noun|リンク
+list|noun|一覧
+log|noun|ログ
+login|noun|ログイン
+menu|noun|メニュー
+message|noun|メッセージ
+method|noun|メソッド
+model|noun|モデル
+module|noun|モジュール
+network|noun|ネットワーク
+notification|noun|通知
+object|noun|オブジェクト
+option|noun|オプション
+output|noun|出力
+page|noun|ページ
+panel|noun|パネル
+parameter|noun|パラメーター
+password|noun|パスワード
+path|noun|パス
+permission|noun|権限
+plugin|noun|プラグイン
+preview|noun|プレビュー
+profile|noun|プロフィール
+project|noun|プロジェクト
+property|noun|プロパティ
+publish|noun|公開
+record|noun|記録
+refresh|noun|更新
+release|noun|リリース
+repository|noun|リポジトリ
+request|noun|リクエスト
+resource|noun|リソース
+response|noun|応答
+result|noun|結果
+review|noun|レビュー
+run|noun|実行
+save|noun|保存
+scale|noun|拡大縮小
+screen|noun|画面
+search|noun|検索
+selection|noun|選択
+server|noun|サーバー
+service|noun|サービス
+setting|noun|設定
+shape|noun|形状
+shortcut|noun|ショートカット
+size|noun|サイズ
+slider|noun|スライダー
+source|noun|ソース
+state|noun|状態
+status|noun|状態
+storage|noun|ストレージ
+string|noun|文字列
+style|noun|スタイル
+submit|noun|送信
+switch|noun|切り替え
+sync|noun|同期
+system|noun|システム
+tab|noun|タブ
+task|noun|タスク
+template|noun|テンプレート
+text|noun|テキスト
+theme|noun|テーマ
+tool|noun|ツール
+toolbar|noun|ツールバー
+update|noun|更新
+upload|noun|アップロード
+user|noun|ユーザー
+version|noun|バージョン
+view|noun|表示
+viewport|noun|ビューポート
+warning|noun|警告
+window|noun|ウィンドウ
+workflow|noun|ワークフロー
+workspace|noun|ワークスペース
+add|verb|追加する
+apply|verb|適用する
+attach|verb|添付する
+browse|verb|閲覧する
+cancel|verb|キャンセルする
+check|verb|確認する
+click|verb|クリックする
+close|verb|閉じる
+connect|verb|接続する
+copy|verb|コピーする
+create|verb|作成する
+cut|verb|切り取る
+delete|verb|削除する
+deploy|verb|デプロイする
+disable|verb|無効にする
+download|verb|ダウンロードする
+drag|verb|ドラッグする
+edit|verb|編集する
+enable|verb|有効にする
+export|verb|書き出す
+find|verb|見つける
+generate|verb|生成する
+import|verb|読み込む
+install|verb|インストールする
+link|verb|リンクする
+load|verb|読み込む
+log|verb|記録する
+merge|verb|統合する
+move|verb|移動する
+open|verb|開く
+paste|verb|貼り付ける
+preview|verb|プレビューする
+publish|verb|公開する
+refresh|verb|更新する
+remove|verb|取り除く
+rename|verb|名前を変更する
+replace|verb|置き換える
+reset|verb|リセットする
+resize|verb|サイズを変更する
+restart|verb|再起動する
+restore|verb|復元する
+rotate|verb|回転する
+run|verb|実行する
+save|verb|保存する
+search|verb|検索する
+select|verb|選択する
+share|verb|共有する
+submit|verb|送信する
+switch|verb|切り替える
+sync|verb|同期する
+update|verb|更新する
+upload|verb|アップロードする
+\`};
+const POS={noun:"名詞",verb:"動詞",adjective:"形容詞",adverb:"副詞",preposition:"前置詞",conjunction:"接続詞"};
+const data={daily:[],software:[]};
+for(const course of Object.keys(RAW)){data[course]=RAW[course].trim().split("\n").map((line,i)=>{const [en,pos,ja]=line.split("|");return{id:course+"-"+i,en,pos,ja,course}})}
+const trophyDefs=[
+{id:"first",icon:"🌱",name:"冒険のはじまり",desc:"はじめてクイズに挑戦",test:s=>s.answers>0},
+{id:"master10",icon:"📗",name:"単語の芽",desc:"10語をマスター",test:s=>mastered(s)>=10},
+{id:"master50",icon:"📚",name:"ことばハンター",desc:"50語をマスター",test:s=>mastered(s)>=50},
+{id:"master100",icon:"🏅",name:"読解の旅人",desc:"100語をマスター",test:s=>mastered(s)>=100},
+{id:"master300",icon:"👑",name:"語彙の王冠",desc:"300語をマスター",test:s=>mastered(s)>=300},
+{id:"streak3",icon:"🔥",name:"三日ぼうけん",desc:"3日連続で学習",test:s=>s.streak>=3},
+{id:"streak7",icon:"🌟",name:"一週間チャレンジ",desc:"7日連続で学習",test:s=>s.streak>=7},
+{id:"courseBoth",icon:"🧭",name:"二つの世界",desc:"両コースで学習",test:s=>s.coursesSeen.daily&&s.coursesSeen.software},
+{id:"perfect",icon:"🎯",name:"ノーミス",desc:"1回の冒険で全問正解",test:s=>s.perfectSessions>0},
+{id:"xp1000",icon:"💎",name:"経験豊富",desc:"1000 XPを獲得",test:s=>s.xp>=1000},
+{id:"review20",icon:"🔁",name:"復習名人",desc:"復習問題に20回挑戦",test:s=>s.reviewAnswers>=20},
+{id:"daily10",icon:"✅",name:"毎日の習慣",desc:"10日学習",test:s=>s.daysStudied.length>=10}
+];
+function today(){return new Date().toLocaleDateString("sv-SE")}
+function fresh(){return{xp:0,streak:0,lastLogin:"",loginDays:[],daysStudied:[],answers:0,correct:0,reviewAnswers:0,perfectSessions:0,mastery:{},lastSeen:{},trophies:[],coursesSeen:{daily:false,software:false},mission:{date:"",answered:0,correct:0,done:false},bonusDates:[]}}
+let state;try{state={...fresh(),...(JSON.parse(localStorage.getItem("wordquest-v1"))||{})}}catch{state=fresh()}
+function save(){localStorage.setItem("wordquest-v1",JSON.stringify(state));renderHome()}
+function mastered(s=state){return Object.values(s.mastery).filter(x=>x.dates&&x.dates.length>=3).length}
+function level(){return Math.floor(state.xp/100)+1}
+function levelName(l){return l<3?"はじめの冒険":l<6?"単語ハンター":l<10?"読解の旅人":l<20?"ことばの達人":"語彙の王"}
+function checkTrophies(){const unlocked=[];for(const t of trophyDefs){if(!state.trophies.includes(t.id)&&t.test(state)){state.trophies.push(t.id);unlocked.push(t)}}return unlocked}
+function showModal(icon,title,body){document.getElementById("modalIcon").textContent=icon;document.getElementById("modalTitle").textContent=title;document.getElementById("modalBody").innerHTML=body;document.getElementById("modal").classList.add("show")}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+function dailyLogin(){
+ const d=today(); if(state.mission.date!==d)state.mission={date:d,answered:0,correct:0,done:false};
+ if(state.lastLogin===d)return;
+ const prev=new Date();prev.setDate(prev.getDate()-1);const yd=prev.toLocaleDateString("sv-SE");
+ state.streak=state.lastLogin===yd?state.streak+1:1;state.lastLogin=d;state.loginDays.push(d);state.loginDays=[...new Set(state.loginDays)].slice(-90);
+ state.xp+=20;state.bonusDates.push(d);state.bonusDates=state.bonusDates.slice(-90);state.daysStudied=[...new Set([...state.daysStudied,d])];
+ const newT=checkTrophies();localStorage.setItem("wordquest-v1",JSON.stringify(state));renderHome();
+ showModal("🎁","ログインボーナス！","今日の冒険を始めよう。<b>+20 XP</b>を受け取ったよ。<br>連続 "+state.streak+" 日目！"+(newT.length?"<br><br>"+newT.map(t=>t.icon+" "+t.name).join("<br>"):""));
+}
+dailyLogin();
+let course="daily",selectedPos="all",session=[],current=0,answered=false,score=0,isReview=false;
+const posLabels={noun:"名詞",verb:"動詞",adjective:"形容詞",adverb:"副詞",preposition:"前置詞",conjunction:"接続詞"};
+function renderHome(){
+ document.getElementById("streak").innerHTML="🔥 <span>"+state.streak+"</span>日";
+ const lv=level();document.getElementById("level").textContent="Lv. "+lv+" "+levelName(lv);document.getElementById("xptext").textContent=state.xp+" XP";
+ document.getElementById("xpbar").style.width=(state.xp%100)+"%";document.getElementById("nextxp")["textContent"]=100-(state.xp%100)+" XP";
+ document.getElementById("mastered").textContent=mastered(state);document.getElementById("totalxp").textContent=state.xp;document.getElementById("trophycount").textContent=state.trophies.length;
+ document.getElementById("dailyCount").textContent=data.daily.length+"語";document.getElementById("softwareCount").textContent=data.software.length+"語";
+ const due=Object.entries(state.mastery).filter(([id,m])=>m.due&&m.due<=Date.now()).length;document.getElementById("reviewCount").textContent=due?"("+due+")":"";
+ const m=state.mission;document.getElementById("missionText").textContent=m.done?"達成！今日のミッション完了 🌟":"クイズに10問挑戦（"+Math.min(10,m.answered)+"/10）・正解5問（"+Math.min(5,m.correct)+"/5）";
+ document.getElementById("missionBar").style.width=(Math.min(1,(m.answered+m.correct)/15)*100)+"%";
+ const ts=document.getElementById("trophies");ts.innerHTML=trophyDefs.map(t=>'<div class="trophy '+(state.trophies.includes(t.id)?"won":"")+'"><div class="ico">'+t.icon+'</div><small>'+t.name+'</small></div>').join("");
+ const recent=Object.entries(state.mastery).filter(([,v])=>v.dates?.length).sort((a,b)=>b[1].updated-a[1].updated).slice(0,8).map(([id])=>findWord(id)).filter(Boolean);
+ document.getElementById("recentWords").innerHTML=recent.length?recent.map(w=>'<span style="display:inline-block;background:#ffffff0c;border:1px solid var(--line);border-radius:99px;padding:6px 10px;margin:3px;font-size:12px"><b>'+esc(w.en)+'</b> <span class="muted">'+esc(w.ja)+'</span></span>').join(""):'<div class="empty">クイズに挑戦すると、ここに単語が集まるよ</div>';
+}
+function findWord(id){return [...data.daily,...data.software].find(w=>w.id===id)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderPos(){const f=document.getElementById("posFilters");f.innerHTML=['all','noun','verb','adjective','adverb','preposition','conjunction'].map(p=>'<button class="chip '+(selectedPos===p?'active':'')+'" data-pos="'+p+'">'+(p==="all"?"全部":posLabels[p])+'</button>').join("");f.querySelectorAll("button").forEach(b=>b.onclick=()=>{selectedPos=b.dataset.pos;renderPos()})}
+document.querySelectorAll(".course").forEach(b=>b.onclick=()=>{course=b.dataset.course;document.querySelectorAll(".course").forEach(c=>c.classList.toggle("active",c===b));});
+renderPos();renderHome();document.getElementById("dateLabel").textContent=new Date().toLocaleDateString("ja-JP",{month:"long",day:"numeric"});
+function start(review=false){
+ isReview=review;const bank=data[course].filter(w=>selectedPos==="all"||w.pos===selectedPos);
+ const dueIds=new Set(Object.entries(state.mastery).filter(([,m])=>m.due&&m.due<=Date.now()).map(([id])=>id));
+ let pool=review?bank.filter(w=>dueIds.has(w.id)):bank;
+ if(!pool.length&&review){showModal("🎉","復習はばっちり！","今すぐ復習する単語はないよ。新しい単語に挑戦しよう！");return}
+ if(!pool.length){showModal("📘","単語を準備中","この品詞の単語はまだ登録されていないよ。別の品詞を選んでね。");return}
+ pool=pool.sort(()=>Math.random()-.5);
+ session=pool.slice(0,Math.min(10,pool.length));current=0;score=0;answered=false;
+ document.getElementById("home").classList.remove("show");document.getElementById("quiz").classList.add("show");
+ document.getElementById("quizMode").textContent=(course==="daily"?"☀️ 日常英語":"🛠️ ソフト英語")+" ・ "+(review?"復習":"新しい単語");
+ showQuestion();
+}
+function showQuestion(){
+ answered=false;const w=session[current];document.getElementById("questionNo").textContent=(current+1)+" / "+session.length;
+ document.getElementById("quizBar").style.width=(current/session.length*100)+"%";document.getElementById("qPos").textContent=posLabels[w.pos]||"単語";
+ document.getElementById("qWord").textContent=w.en;document.getElementById("feedback").className="feedback";document.getElementById("nextBtn").style.display="none";
+ const others=data[course].filter(x=>x.pos===w.pos&&x.id!==w.id&&x.ja!==w.ja).sort(()=>Math.random()-.5).slice(0,3);
+ const opts=[w,...others].sort(()=>Math.random()-.5);const c=document.getElementById("choices");c.innerHTML="";
+ opts.forEach(o=>{const b=document.createElement("button");b.className="choice";b.textContent=o.ja;b.onclick=()=>answer(b,o.id===w.id);c.appendChild(b)});
+}
+function answer(btn,ok){
+ if(answered)return;answered=true;const w=session[current];const buttons=[...document.querySelectorAll(".choice")];buttons.forEach(b=>{b.disabled=true;if(b.textContent===w.ja)b.classList.add("correct")});if(!ok)btn.classList.add("wrong");
+ const fb=document.getElementById("feedback");fb.className="feedback show "+(ok?"good":"bad");
+ if(ok){score++;state.xp+=10;state.correct++;fb.innerHTML="<b>正解！ +10 XP ✨</b><br><strong>"+esc(w.en)+"</strong> は「"+esc(w.ja)+"」。"}else{state.xp+=3;fb.innerHTML="<b>おしい！ +3 XP</b><br>正解は「"+esc(w.ja)+"」。また復習で会おう。"}
+ state.answers++;if(isReview)state.reviewAnswers++;state.coursesSeen[course]=true;
+ const d=today();if(!state.daysStudied.includes(d))state.daysStudied.push(d);
+ const m=state.mission;if(m.date!==d)state.mission={date:d,answered:0,correct:0,done:false};
+ state.mission.answered++;if(ok)state.mission.correct++;
+ let record=state.mastery[w.id]||{dates:[],due:0,updated:0};if(ok&&!record.dates.includes(d))record.dates.push(d);
+ record.updated=Date.now();record.due=Date.now()+(record.dates.length>=3?7:record.dates.length===2?2:1)*86400000;state.mastery[w.id]=record;
+ if(!state.mission.done&&state.mission.answered>=10&&state.mission.correct>=5){state.mission.done=true;state.xp+=25;fb.innerHTML+="<br><b>🎯 ミッション達成！ +25 XP</b>"}
+ if(score===5&&current===4){state.xp+=20;fb.innerHTML+="<br><b>⚡ 5連続正解！ボーナス +20 XP</b>"}
+ const newT=checkTrophies();save();if(newT.length)setTimeout(()=>showModal(newT[0].icon,"トロフィー獲得！",newT.map(t=>t.name+" — "+t.desc).join("<br>")),250);
+ document.getElementById("nextBtn").style.display="block";document.getElementById("nextBtn").textContent=current===session.length-1?"結果を見る →":"次の単語へ →";
+}
+function finish(){const allCorrect=score===session.length;if(allCorrect){state.perfectSessions++;state.xp+=15}const ts=checkTrophies();save();document.getElementById("quiz").classList.remove("show");document.getElementById("home").classList.add("show");showModal(allCorrect?"🏆":"✨",allCorrect?"パーフェクト！":"冒険クリア！",session.length+"問中 "+score+"問正解！"+(allCorrect?"<br><b>パーフェクトボーナス +15 XP</b>":"")+"<br>覚えた単語は復習リストに登録されたよ。"+(ts.length?"<br><br>"+ts.map(t=>t.icon+" "+t.name).join("<br>"):""))}
+document.getElementById("startBtn").onclick=()=>start(false);document.getElementById("reviewBtn").onclick=()=>start(true);
+document.getElementById("backBtn").onclick=()=>{document.getElementById("quiz").classList.remove("show");document.getElementById("home").classList.add("show");renderHome()};
+document.getElementById("nextBtn").onclick=()=>{if(current<session.length-1){current++;showQuestion()}else finish()};
+document.getElementById("modalClose").onclick=closeModal;
+document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
+</script>
+</body></html>
