@@ -790,6 +790,16 @@ when|conjunction|〜するとき
 const POS={noun:"名詞",verb:"動詞",adjective:"形容詞",adverb:"副詞",preposition:"前置詞",conjunction:"接続詞",pronoun:"代名詞",determiner:"限定詞",article:"冠詞",auxiliary:"助動詞",interjection:"間投詞"};
 const data={daily:[],software:[]};
 for(const course of Object.keys(RAW)){data[course]=RAW[course].trim().split("\n").map((line,i)=>{const [en,pos,ja]=line.split("|");return{id:course+"-"+i,en,pos,ja,course}})}
+for(const course of Object.keys(window.VOCAB_EXTRA||{})){
+ const known=new Set(data[course].map(w=>w.en.toLowerCase()));
+ const rows=window.VOCAB_EXTRA[course].trim().split("\n");
+ for(let i=0;i<rows.length;i++){
+  const [en,pos,ja,focus]=rows[i].split("|");
+  if(!en||known.has(en.toLowerCase()))continue;
+  data[course].push({id:course+"-extra-"+i,en,pos,ja,focus,course});
+  known.add(en.toLowerCase());
+ }
+}
 const trophyGroups=[
 {id:"login",name:"連続ログイン",icon:"streak3",ids:["streak3","streak10","streak30"]},
 {id:"mastered",name:"覚えた単語",icon:"master10",ids:["master10","master50","master100","master300"]},
