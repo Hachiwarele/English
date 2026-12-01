@@ -5,10 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fffdf8">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/app-icon.png?v=1">
+<link rel="icon" type="image/png" href="assets/app-icon.png?v=1">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="ラミィの単語ノート">
-<title>ラミィの単語ノート</title>
+<meta name="apple-mobile-web-app-title" content="ラミィの単語帳">
+<title>ラミィの単語帳</title>
 <style>
 :root{--paper:#fffdf8;--bg:#eee9df;--ink:#39363a;--muted:#817982;--lav:#b7a2d6;--lav-dark:#7e6a9c;--pink:#e2a9b0;--mint:#76a68a;--line:#d5e5ee;--shadow:0 10px 28px #54472a12}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-rounded,"Hiragino Maru Gothic ProN",system-ui,-apple-system,sans-serif;min-height:100vh}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
@@ -118,8 +121,8 @@ button:focus-visible{outline:3px solid #aa92cc;outline-offset:2px}
 </head>
 <body>
 <div class="wrap cover-mode">
-<main id="cover" class="view show cover-screen"><h1 class="cover-title">ラミィの単語ノート</h1><img class="cover-mascot" src="assets/memoru.png?v=3" alt="ラミィ"><button class="primary cover-login" id="loginBtn">ログイン</button></main>
-<header><div class="brand"><img class="mascot" src="assets/memoru.png?v=3" alt="ラミィ"><div><h1>ラミィの単語ノート</h1></div></div><div id="streak" class="streak">連続 <span>0</span> 日</div></header>
+<main id="cover" class="view show cover-screen"><h1 class="cover-title">ラミィの単語帳</h1><img class="cover-mascot" src="assets/memoru.png?v=3" alt="ラミィ"><button class="primary cover-login" id="loginBtn">ログイン</button></main>
+<header><div class="brand"><img class="mascot" src="assets/memoru.png?v=3" alt="ラミィ"><div><h1>ラミィの単語帳</h1></div></div><div id="streak" class="streak">連続 <span>0</span> 日</div></header>
 <main id="home" class="view" hidden>
 <section class="hero"><div class="row"><div class="level" id="level">Lv. 1 はじめの冒険</div><div class="xp" id="xptext">0 XP</div></div><div class="bar"><i id="xpbar"></i></div><div class="herofoot"><span>次のレベルまで</span><span id="nextxp">100 XP</span></div></section>
 <div class="stats"><div class="stat"><b id="mastered">0</b><small>覚えた単語</small></div><div class="stat"><b id="totalxp">0</b><small>経験値</small></div><div class="stat"><b id="trophycount">0</b><small>トロフィー</small></div></div>
