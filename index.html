@@ -127,6 +127,36 @@ button:focus-visible{outline:3px solid #aa92cc;outline-offset:2px}
 .cover-login-hit{position:absolute;z-index:2;left:29%;top:55%;width:48%;height:10%;padding:0;border:0;border-radius:9%;background:transparent;opacity:0}
 .cover-login-hit:focus-visible{opacity:1;outline:3px solid #7e6a9c;outline-offset:-3px}
 @media(max-height:600px) and (orientation:landscape){.cover-art-frame{height:100svh;width:auto;max-width:100vw}}
+
+.view:not(#cover){animation:notebookPageIn .2s ease-out}
+@keyframes notebookPageIn{from{opacity:.75;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.page-heading{padding-bottom:8px;border-bottom:1px solid #d6cfe1}
+.daily-goal{margin:12px 0 14px;padding:12px 13px;border:1px solid #d5e5ee;border-left:3px solid #a8c6d6;border-radius:8px;background:#fffefa}
+.daily-goal-head{display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.daily-goal-head span{font-weight:850;color:var(--lav-dark)}
+.daily-goal p{margin:7px 0 0;color:var(--muted);font-size:10px}
+.daily-goal .mini-bar{margin-top:8px}
+.weak-review-button{width:100%;min-height:42px;border:1px dashed #cdbfdb;border-radius:8px;background:#fbf8fd;color:#6d5b83;font-size:12px;font-weight:800}
+.weak-review-button:disabled{opacity:.5}
+.record-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+.record-stats>div{display:grid;gap:4px;place-content:center;text-align:center;min-height:66px;padding:8px 4px;border:1px solid #e2ddd2;border-radius:8px;background:#fffefa}
+.record-stats b{font-size:17px;color:var(--lav-dark)}
+.record-stats small{font-size:9px;color:var(--muted)}
+.record-calendar{margin-top:10px;padding:12px;border:1px solid #d5e5ee;border-radius:9px;background:#fffefa}
+.record-month-summary{margin:-2px 0 8px;text-align:center;color:var(--muted);font-size:10px}
+.calendar-day{appearance:none;border:0;background:transparent;cursor:pointer}
+.calendar-day:disabled{cursor:default}
+.record-day{margin-top:9px;padding:12px;border:1px solid #e2ddd2;border-radius:8px;background:#fffefa}
+.record-day b{font-size:12px}
+.record-day p{margin:6px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
+.vocab-actions{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.vocab-actions .bookmark-button{grid-column:auto;grid-row:auto;align-self:auto;min-height:34px}
+.weak-toggle{min-height:34px;padding:6px 9px;border:1px solid #e2ddd2;border-radius:7px;background:#fffefa;color:var(--muted);font-size:10px}
+.weak-toggle.active{background:#fff4e9;border-color:#e7c8a4;color:#8a684a}
+.weak-tag{font-size:9px;color:#8a684a;border:1px solid #e7c8a4;border-radius:99px;padding:3px 7px}
+.bottom-nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(prefers-reduced-motion:reduce){.view:not(#cover){animation:none}}
+
 </style>
 </head>
 <body>
@@ -136,6 +166,7 @@ button:focus-visible{outline:3px solid #aa92cc;outline-offset:2px}
 <main id="home" class="view" hidden>
 <section class="hero"><div class="row"><div class="level" id="level">Lv. 1 はじめの冒険</div><div class="xp" id="xptext">0 XP</div></div><div class="bar"><i id="xpbar"></i></div><div class="herofoot"><span>次のレベルまで</span><span id="nextxp">100 XP</span></div></section>
 <div class="stats"><div class="stat"><b id="mastered">0</b><small>覚えた単語</small></div><div class="stat"><b id="totalxp">0</b><small>経験値</small></div><div class="stat"><b id="trophycount">0</b><small>トロフィー</small></div></div>
+<section class="daily-goal"><div class="daily-goal-head"><b>今日の目標</b><span id="todayGoalText">0 / 10問</span></div><div class="mini-bar"><i id="todayGoalBar"></i></div><p>10問に答えて、5問正解でボーナス</p></section>
 <div class="section-title">学習コース <span class="hint" id="dateLabel"></span></div>
 <div class="courses">
 <button class="course active" data-course="daily"><span class="count" id="dailyCount"></span><b>日常英語</b></button>
@@ -145,9 +176,10 @@ button:focus-visible{outline:3px solid #aa92cc;outline-offset:2px}
 <div class="filters" id="posFilters"></div>
 <div class="direction-control" role="group" aria-label="出題方向"><button class="direction-button active" data-direction="en-ja">英語 → 日本語</button><button class="direction-button" data-direction="ja-en">日本語 → 英語</button></div>
 <div class="actions"><button class="primary" id="startBtn">クイズ開始</button><button class="secondary" id="reviewBtn">復習する <span id="reviewCount"></span></button></div>
-<section class="mission"><div class="mission-head"><b>今日のミッション</b><span id="missionReward">+25 XP</span></div><div class="mission-line" id="missionText"></div><div class="mini-bar"><i id="missionBar"></i></div></section>
+<button class="weak-review-button" id="weakReviewBtn" disabled>苦手を復習</button>
+<section class="mission"><div class="mission-head"><b>今日のボーナス</b><span id="missionReward">+25 XP</span></div><div class="mission-line" id="missionText"></div><div class="mini-bar"><i id="missionBar"></i></div></section>
 <section class="mission weekly-mission"><div class="mission-head"><b>今週のミッション</b><span>+100 XP</span></div><div class="mission-line" id="weeklyMissionText"></div><div class="mini-bar"><i id="weeklyMissionBar"></i></div></section>
-<details class="calendar-card"><summary><b>学習カレンダー</b><span id="calendarSummary"></span></summary><div class="calendar-content"><div class="calendar-head"><button type="button" id="calendarPrev" aria-label="前の月">‹</button><b id="calendarMonth"></b><button type="button" id="calendarNext" aria-label="次の月">›</button></div><div class="calendar-grid" id="calendarGrid"></div></div></details>
+
 </main>
 <main id="trophyPage" class="view" hidden>
 <button class="back pageBack">← ホームへ戻る</button>
@@ -166,10 +198,17 @@ button:focus-visible{outline:3px solid #aa92cc;outline-offset:2px}
 <div class="book-filters">
 <input id="wordSearch" type="search" placeholder="英単語・日本語で検索">
 <select id="bookCourse"><option value="all">すべてのコース</option><option value="daily">日常英語</option><option value="software">WEB英語</option></select>
-<select id="bookFilter"><option value="all">すべての単語</option><option value="favorites">お気に入り</option></select>
+<select id="bookFilter"><option value="all">すべての単語</option><option value="favorites">お気に入り</option><option value="weak">苦手</option></select>
 <select id="bookPos"><option value="all">すべての品詞</option><option value="noun">名詞</option><option value="verb">動詞</option><option value="adjective">形容詞</option><option value="adverb">副詞</option><option value="preposition">前置詞</option><option value="conjunction">接続詞</option></select>
 </div>
 <div class="vocab-list" id="vocabList"></div>
+</main>
+<main id="studyLogPage" class="view" hidden>
+<button class="back pageBack">← ホームへ戻る</button>
+<div class="section-title page-heading">学習記録</div>
+<div class="record-stats"><div><b id="recordTotalDays">0</b><small>学習した日</small></div><div><b id="recordTotalAnswers">0</b><small>回答した問題</small></div><div><b id="recordAccuracy">0%</b><small>正解率</small></div></div>
+<section class="record-calendar"><div class="calendar-head"><button type="button" id="calendarPrev" aria-label="前の月">‹</button><b id="calendarMonth"></b><button type="button" id="calendarNext" aria-label="次の月">›</button></div><div class="record-month-summary" id="calendarSummary"></div><div class="calendar-grid" id="calendarGrid"></div></section>
+<section class="record-day"><b id="logDayTitle">今日</b><p id="logDayDetail"></p></section>
 </main>
 <main id="quiz" class="view" hidden>
 <button class="back" id="backBtn">← ホームへ戻る</button>
@@ -181,7 +220,7 @@ button:focus-visible{outline:3px solid #aa92cc;outline-offset:2px}
 <div class="feedback" id="feedback"><div id="feedbackCopy"></div><img id="feedbackMascot" class="feedback-mascot" alt="ラミィのリアクション" hidden></div>
 <div class="quiz-actions"><button id="nextBtn" class="primary" style="display:none">次へ →</button></div>
 </main>
-<nav class="bottom-nav" aria-label="ページ"><button class="active" data-view="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg><span>学習</span></button><button data-view="vocabPage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5c3-1 6 0 9 2 3-2 6-3 9-2v15c-3-1-6 0-9 2-3-2-6-3-9-2zM12 7v15"/></svg><span>単語帳</span></button><button data-view="trophyPage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H4v3a4 4 0 0 0 4 4m9-7h3v3a4 4 0 0 1-4 4m-4 4v3m-5 2h10m-8-2h6"/></svg><span>トロフィー</span></button></nav>
+<nav class="bottom-nav" aria-label="ページ"><button class="active" data-view="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg><span>学習</span></button><button data-view="vocabPage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5c3-1 6 0 9 2 3-2 6-3 9-2v15c-3-1-6 0-9 2-3-2-6-3-9-2zM12 7v15"/></svg><span>単語帳</span></button><button data-view="studyLogPage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v4m10-4v4M4 9h16M5 5h14a1 1 0 0 1 1 1v13H4V6a1 1 0 0 1 1-1zm3 8h2m4 0h2m-8 4h2m4 0h2"/></svg><span>記録</span></button><button data-view="trophyPage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H4v3a4 4 0 0 0 4 4m9-7h3v3a4 4 0 0 1-4 4m-4 4v3m-5 2h10m-8-2h6"/></svg><span>トロフィー</span></button></nav>
 </div>
 <div class="modal-bg" id="modal"><section class="modal"><img class="modal-mascot" id="modalMascot" alt="ラミィ"><div class="big" id="modalIcon"></div><h2 id="modalTitle"></h2><p id="modalBody"></p><button class="primary" id="modalAction" style="display:none"></button><button class="primary" id="modalClose">閉じる</button></section></div>
 <script src="vocabulary-extra.js"></script>
@@ -849,12 +888,12 @@ const trophyDefs=[
 ];
 function today(){return new Date().toLocaleDateString("sv-SE")}
 function weekStart(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toLocaleDateString("sv-SE")}
-function fresh(){return{xp:0,streak:0,lastLogin:"",loginDays:[],daysStudied:[],answers:0,correct:0,reviewAnswers:0,perfectSessions:0,mastery:{},favorites:[],lastSeen:{},trophies:[],coursesSeen:{daily:false,software:false},mission:{date:"",answered:0,correct:0,done:false},weeklyMission:{week:weekStart(),correct:0,done:false},bonusDates:[],quizDirection:"en-ja"}}
+function fresh(){return{xp:0,streak:0,lastLogin:"",loginDays:[],daysStudied:[],studyLog:{},answers:0,correct:0,reviewAnswers:0,perfectSessions:0,mastery:{},favorites:[],weakWords:[],lastMood:"normal",lastSeen:{},trophies:[],coursesSeen:{daily:false,software:false},mission:{date:"",answered:0,correct:0,done:false},weeklyMission:{week:weekStart(),correct:0,done:false},bonusDates:[],quizDirection:"en-ja"}}
 let state;try{state={...fresh(),...(JSON.parse(localStorage.getItem("wordquest-v1"))||{})}}catch{state=fresh()}
-let direction=state.quizDirection||"en-ja",calendarOffset=0;
-state.favorites=state.favorites||[];
+let direction=state.quizDirection||"en-ja",calendarOffset=0,recordSelectedDate=today();
+state.favorites=state.favorites||[];state.weakWords=state.weakWords||[];state.studyLog=state.studyLog||{};state.lastMood=state.lastMood||"normal";
 function ensureWeeklyMission(){const week=weekStart();if(!state.weeklyMission||state.weeklyMission.week!==week)state.weeklyMission={week,correct:0,done:false}}
-function save(){localStorage.setItem("wordquest-v1",JSON.stringify(state));renderHome()}
+function save(){localStorage.setItem("wordquest-v1",JSON.stringify(state));renderHome();if(document.getElementById("studyLogPage").classList.contains("show"))renderCalendar()}
 function mastered(s=state){return Object.values(s.mastery).filter(x=>x.dates&&x.dates.length>=3).length}
 function level(){return Math.floor(state.xp/100)+1}
 function levelName(l){return l<3?"はじめの冒険":l<6?"単語ハンター":l<10?"読解の旅人":l<20?"ことばの達人":"語彙の王"}
@@ -875,6 +914,7 @@ function dailyLogin(){
 let course="daily",selectedPos="all",session=[],current=0,answered=false,score=0,isReview=false,sessionMistakes=[],sessionStreak=0;
 const posLabels={noun:"名詞",verb:"動詞",adjective:"形容詞",adverb:"副詞",preposition:"前置詞",conjunction:"接続詞",pronoun:"代名詞",determiner:"限定詞",article:"冠詞",auxiliary:"助動詞",interjection:"間投詞"};
 function renderHome(){
+ const headerMascot=document.querySelector(".mascot"),moodSources={normal:"assets/memoru.png?v=3",cheer:"assets/memoru-cheer.png?v=1",encourage:"assets/memoru-encourage.png?v=1",trophy:"assets/memoru-trophy.png?v=1"};if(headerMascot)headerMascot.src=moodSources[state.lastMood]||moodSources.normal;
  document.getElementById("streak").innerHTML="連続 <span>"+state.streak+"</span> 日";
  const lv=level();document.getElementById("level").textContent="Lv. "+lv+" "+levelName(lv);document.getElementById("xptext").textContent=state.xp+" XP";
  document.getElementById("xpbar").style.width=(state.xp%100)+"%";document.getElementById("nextxp").textContent=100-(state.xp%100)+" XP";
@@ -883,10 +923,11 @@ function renderHome(){
  const due=Object.entries(state.mastery).filter(([id,m])=>m.due&&m.due<=Date.now()).length;document.getElementById("reviewCount").textContent=due?"("+due+")":"";
  const m=state.mission;document.getElementById("missionText").textContent=m.done?"達成":"回答 "+Math.min(10,m.answered)+"/10 ・ 正解 "+Math.min(5,m.correct)+"/5";
  document.getElementById("missionBar").style.width=(Math.min(1,(m.answered+m.correct)/15)*100)+"%";
+ document.getElementById("todayGoalText").textContent=Math.min(10,m.answered)+" / 10問";document.getElementById("todayGoalBar").style.width=(Math.min(10,m.answered)/10*100)+"%";
+ const weakButton=document.getElementById("weakReviewBtn");if(weakButton){weakButton.textContent=state.weakWords.length?"苦手を復習（"+state.weakWords.length+"語）":"苦手を復習";weakButton.disabled=!state.weakWords.length}
  const wm=state.weeklyMission;document.getElementById("weeklyMissionText").textContent=wm.done?"達成":"正解 "+Math.min(50,wm.correct)+"/50";
  document.getElementById("weeklyMissionBar").style.width=(Math.min(50,wm.correct)/50*100)+"%";
  document.querySelectorAll("[data-direction]").forEach(b=>b.classList.toggle("active",b.dataset.direction===direction));
- renderCalendar();
 }
 function trophyMark(id){
  const p={first:"M16 5l2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z",
@@ -944,23 +985,27 @@ function openTrophyDetail(id){
 function renderVocabulary(){
  const search=document.getElementById("wordSearch").value.trim().toLowerCase();
  const selectedCourse=document.getElementById("bookCourse").value,selectedBookPos=document.getElementById("bookPos").value,selectedFilter=document.getElementById("bookFilter").value;
- const favoriteIds=new Set(state.favorites||[]);
- const ids=[...new Set([...Object.keys(state.mastery),...favoriteIds])];
+ const favoriteIds=new Set(state.favorites||[]),weakIds=new Set(state.weakWords||[]);
+ const ids=[...new Set([...Object.keys(state.mastery),...favoriteIds,...weakIds])];
  const entries=ids.map(id=>({word:findWord(id),record:state.mastery[id]||{dates:[]}})).filter(x=>x.word)
- .filter(x=>(selectedCourse==="all"||x.word.course===selectedCourse)&&(selectedBookPos==="all"||x.word.pos===selectedBookPos)&&(selectedFilter!=="favorites"||favoriteIds.has(x.word.id))&&(!search||(x.word.en+" "+x.word.ja).toLowerCase().includes(search)))
- .filter(x=>x.record.dates.length>0||favoriteIds.has(x.word.id))
+ .filter(x=>(selectedCourse==="all"||x.word.course===selectedCourse)&&(selectedBookPos==="all"||x.word.pos===selectedBookPos))
+ .filter(x=>(selectedFilter!=="favorites"||favoriteIds.has(x.word.id))&&(selectedFilter!=="weak"||weakIds.has(x.word.id)))
+ .filter(x=>(x.record.dates.length>0||favoriteIds.has(x.word.id)||weakIds.has(x.word.id))&&(!search||(x.word.en+" "+x.word.ja).toLowerCase().includes(search)))
  .sort((a,b)=>a.word.en.localeCompare(b.word.en));
  document.getElementById("vocabCount").textContent=entries.length+"語";
  const list=document.getElementById("vocabList");list.innerHTML="";
- if(!entries.length){list.innerHTML='<div class="empty-book">条件に合う単語はありません。</div>';return}
+ if(!entries.length){list.innerHTML='<div class="empty-book">単語はまだありません。</div>';return}
  entries.forEach(({word:w,record:m})=>{
   const card=document.createElement("article");card.className="vocab-card";
   const english=document.createElement("span");english.className="vocab-en";english.textContent=w.en+" · "+(posLabels[w.pos]||"");
+  const actions=document.createElement("div");actions.className="vocab-actions";
   const favorite=document.createElement("button");favorite.type="button";favorite.className="bookmark-button "+(favoriteIds.has(w.id)?"active":"");favorite.dataset.favorite=w.id;favorite.textContent=favoriteIds.has(w.id)?"復習に登録済み":"あとで復習";favorite.setAttribute("aria-label",favoriteIds.has(w.id)?"お気に入りから外す":"お気に入りに追加");favorite.onclick=()=>toggleFavorite(w.id);
-  const status=document.createElement("span");status.className=m.dates.length>=3?"mastered-tag":"muted";status.textContent=m.dates.length>=3?"習得":m.dates.length?"練習中":"未回答";
+  const weak=document.createElement("button");weak.type="button";weak.className="weak-toggle "+(weakIds.has(w.id)?"active":"");weak.textContent=weakIds.has(w.id)?"苦手から外す":"苦手に登録";weak.setAttribute("aria-pressed",weakIds.has(w.id)?"true":"false");weak.onclick=()=>toggleWeak(w.id);
+  actions.append(favorite,weak);
+  const status=document.createElement("span");status.className=weakIds.has(w.id)?"weak-tag":m.dates.length>=3?"mastered-tag":"muted";status.textContent=weakIds.has(w.id)?"苦手":m.dates.length>=3?"習得":m.dates.length?"練習中":"未回答";
   const meaning=document.createElement("span");meaning.className="vocab-ja";meaning.textContent=w.ja;
   const meta=document.createElement("span");meta.className="vocab-meta";meta.textContent=(w.course==="daily"?"日常英語":"WEB英語")+" ・ 正解した日 "+m.dates.length+"日";
-  card.append(english,favorite,status,meaning,meta);list.append(card);
+  card.append(english,actions,status,meaning,meta);list.append(card);
  });
 }
 function toggleFavorite(id){
@@ -968,6 +1013,10 @@ function toggleFavorite(id){
  state.favorites=[...favorites];save();
  if(document.getElementById("vocabPage").classList.contains("show"))renderVocabulary();
  updateFavoriteButton();
+}
+function toggleWeak(id){
+ const weak=new Set(state.weakWords||[]);if(weak.has(id))weak.delete(id);else weak.add(id);
+ state.weakWords=[...weak];save();if(document.getElementById("vocabPage").classList.contains("show"))renderVocabulary();
 }
 function updateFavoriteButton(){
  const button=document.getElementById("favoriteBtn");if(!button||!session[current])return;
@@ -980,28 +1029,34 @@ function speakWord(word=session[current]){
 function renderCalendar(){
  const first=new Date();first.setDate(1);first.setHours(0,0,0,0);first.setMonth(first.getMonth()+calendarOffset);
  const year=first.getFullYear(),month=first.getMonth(),last=new Date(year,month+1,0).getDate(),offset=(first.getDay()+6)%7;
- const prefix=year+"-"+String(month+1).padStart(2,"0")+"-";
- const studied=new Set(state.daysStudied||[]);
+ const prefix=year+"-"+String(month+1).padStart(2,"0")+"-",studied=new Set(state.daysStudied||[]);
  const learnedThisMonth=[...studied].filter(d=>d.startsWith(prefix)).length;
- document.getElementById("calendarSummary").textContent=calendarOffset===0?learnedThisMonth+"日学習":"";
  document.getElementById("calendarMonth").textContent=first.toLocaleDateString("ja-JP",{year:"numeric",month:"long"});
+ document.getElementById("calendarSummary").textContent="今月 "+learnedThisMonth+" 日学習";
+ document.getElementById("recordTotalDays").textContent=(state.daysStudied||[]).length;
+ document.getElementById("recordTotalAnswers").textContent=(state.answers||0).toLocaleString();
+ document.getElementById("recordAccuracy").textContent=state.answers?Math.round((state.correct||0)/state.answers*100)+"%":"0%";
  const weekdays=["月","火","水","木","金","土","日"];
  let cells=weekdays.map(d=>'<span class="calendar-weekday">'+d+'</span>').join("");
  for(let i=0;i<offset;i++)cells+='<span class="calendar-day blank" aria-hidden="true"></span>';
  for(let day=1;day<=last;day++){
   const date=new Date(year,month,day),key=date.toLocaleDateString("sv-SE"),isStudied=studied.has(key),isToday=key===today(),future=key>today();
-  cells+='<span class="calendar-day '+(isStudied?"studied ":"")+(isToday?"today ":"")+(future?"future":"")+'" aria-label="'+key+(isStudied?" 学習済み":"")+'">'+day+'</span>';
+  cells+='<button type="button" class="calendar-day '+(isStudied?"studied ":"")+(isToday?"today ":"")+(future?"future":"")+'" data-date="'+key+'" aria-label="'+key+(isStudied?" 学習済み":" 未学習")+'" '+(future?"disabled":"")+'>'+day+'</button>';
  }
  document.getElementById("calendarGrid").innerHTML=cells;
  document.getElementById("calendarNext").disabled=calendarOffset>=0;
+ document.querySelectorAll(".calendar-day[data-date]").forEach(button=>button.onclick=()=>{recordSelectedDate=button.dataset.date;renderCalendar()});
+ const selected=recordSelectedDate||today(),selectedDate=new Date(selected+"T00:00:00");
+ document.getElementById("logDayTitle").textContent=selectedDate.toLocaleDateString("ja-JP",{month:"long",day:"numeric",weekday:"short"});
+ const log=(state.studyLog||{})[selected];
+ document.getElementById("logDayDetail").textContent=log?log.answers+"問回答 ・ "+log.correct+"問正解（"+(log.answers?Math.round(log.correct/log.answers*100):0)+"%）":studied.has(selected)?"学習した記録があります。問題数の記録は今回の更新以降に残ります。":"学習記録はありません。";
 }
-
 function showView(id){
  document.querySelectorAll(".view").forEach(view=>{const active=view.id===id;view.hidden=!active;view.classList.toggle("show",active)});
  document.querySelector(".wrap").classList.toggle("cover-mode",id==="cover");
  const activeView=id==="quiz"?"home":id;
  document.querySelectorAll(".bottom-nav button").forEach(button=>button.classList.toggle("active",button.dataset.view===activeView));
- if(id==="home")renderHome();if(id==="trophyPage")renderTrophies();if(id==="vocabPage")renderVocabulary();
+ if(id==="home")renderHome();if(id==="trophyPage")renderTrophies();if(id==="vocabPage")renderVocabulary();if(id==="studyLogPage"){recordSelectedDate=today();renderCalendar()}
 }
 function findWord(id){return [...data.daily,...data.software].find(w=>w.id===id)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -1029,6 +1084,7 @@ function start(review=false){
  showQuestion();
 }
 function showQuestion(){
+ const headerMascot=document.querySelector(".mascot");if(headerMascot)headerMascot.src="assets/memoru.png?v=3";
  const questionCard=document.querySelector(".question-card");questionCard.classList.remove("entering");void questionCard.offsetWidth;questionCard.classList.add("entering");
  answered=false;const w=session[current],forward=direction==="en-ja";
  document.getElementById("questionNo").textContent=(current+1)+" / "+session.length;
@@ -1047,9 +1103,11 @@ function answer(btn,ok,unknown=false){
  const buttons=[...document.querySelectorAll(".choice")];buttons.forEach(b=>{b.disabled=true;if(b.textContent===correctChoice)b.classList.add("correct")});
  if(btn&&!ok)btn.classList.add("wrong");
  if(unknown&&!sessionMistakes.includes(w.id))sessionMistakes.push(w.id);
+ if(!ok)state.weakWords=[...new Set([...(state.weakWords||[]),w.id])];
  const fb=document.getElementById("feedback"),fbCopy=document.getElementById("feedbackCopy"),mascot=document.getElementById("feedbackMascot");
  fb.className="feedback show "+(unknown?"unsure":ok?"good":"bad");
  sessionStreak=ok?sessionStreak+1:0;document.getElementById("quizStreak").textContent="連続正解 "+sessionStreak;
+ state.lastMood=ok?"cheer":"encourage";const headerMascot=document.querySelector(".mascot");if(headerMascot)headerMascot.src=ok?"assets/memoru-cheer.png?v=1":"assets/memoru-encourage.png?v=1";
  if(unknown||!ok||sessionStreak>=3){mascot.hidden=false;mascot.src=ok?"assets/memoru-cheer.png?v=1":"assets/memoru-encourage.png?v=1"}else{mascot.hidden=true}
  document.getElementById("unknownBtn").hidden=true;const speakButton=document.getElementById("speakBtn");speakButton.hidden=false;speakButton.style.display="inline-flex";
  if(ok){score++;state.xp+=10;state.correct++;fbCopy.innerHTML="<b>正解 +10 XP</b><br><strong>"+esc(w.en)+"</strong> は「"+esc(w.ja)+"」。"}
@@ -1057,6 +1115,7 @@ function answer(btn,ok,unknown=false){
  else{if(!sessionMistakes.includes(w.id))sessionMistakes.push(w.id);state.xp+=3;fbCopy.innerHTML="<b>おしい！ +3 XP</b><br>正解は「"+esc(w.ja)+"」。また復習で会おう。"}
  state.answers++;if(isReview)state.reviewAnswers++;state.coursesSeen[course]=true;
  const d=today();ensureWeeklyMission();if(!state.daysStudied.includes(d))state.daysStudied.push(d);
+ state.studyLog=state.studyLog||{};const dailyLog=state.studyLog[d]||{answers:0,correct:0};dailyLog.answers++;if(ok)dailyLog.correct++;state.studyLog[d]=dailyLog;
  const m=state.mission;if(m.date!==d)state.mission={date:d,answered:0,correct:0,done:false};
  state.mission.answered++;if(ok)state.mission.correct++;
  state.weeklyMission.correct+=ok?1:0;
@@ -1075,7 +1134,7 @@ function startMistakeReview(ids){
  showView("quiz");document.getElementById("quizMode").textContent=(course==="daily"?"日常英語":"WEB英語")+" ・ 間違えた単語";showQuestion();
 }
 function finish(){
- const missed=[...sessionMistakes],allCorrect=score===session.length;if(allCorrect){state.perfectSessions++;state.xp+=15}
+ const missed=[...sessionMistakes],allCorrect=score===session.length;state.lastMood=allCorrect?"cheer":"encourage";if(allCorrect){state.perfectSessions++;state.xp+=15}
  const ts=checkTrophies();save();showView("home");
  const result=session.length+"問中 "+score+"問正解"+(allCorrect?"<br><b>全問正解 +15 XP</b>":"")+(missed.length?"<br><b>"+missed.length+"語をもう一度復習できます</b>":"")+(ts.length?"<br><br>"+ts.map(t=>t.name).join("<br>"):"");
  showModal(allCorrect?"perfect":"encourage",allCorrect?"全問正解":"クイズ終了",result,missed.length?"間違えた単語を復習する":"",missed.length?()=>startMistakeReview(missed):null);
@@ -1085,6 +1144,7 @@ document.getElementById("favoriteBtn").onclick=()=>session[current]&&toggleFavor
 document.getElementById("unknownBtn").onclick=()=>answer(null,false,true);
 document.getElementById("calendarPrev").onclick=()=>{calendarOffset--;renderCalendar()};
 document.getElementById("calendarNext").onclick=()=>{if(calendarOffset<0){calendarOffset++;renderCalendar()}};
+document.getElementById("weakReviewBtn").onclick=()=>{if(state.weakWords.length)startMistakeReview(state.weakWords)};
 document.querySelectorAll("[data-direction]").forEach(button=>button.onclick=()=>{direction=button.dataset.direction;state.quizDirection=direction;save()});
 document.getElementById("loginBtn").onclick=()=>{const cover=document.getElementById("cover");if(cover.classList.contains("turning"))return;let done=false;const finish=()=>{if(done)return;done=true;cover.classList.remove("turning");showView("home");window.scrollTo(0,0);dailyLogin()};cover.addEventListener("animationend",finish,{once:true});cover.classList.add("turning");setTimeout(finish,850)};
 document.getElementById("startBtn").onclick=()=>start(false);document.getElementById("reviewBtn").onclick=()=>start(true);
